@@ -1,6 +1,9 @@
+"use client";
+
 import * as m from "motion/react-m";
 import type { Card } from "@/lib/games/blackjack";
 import { springBouncy } from "@/lib/motion-tokens";
+import { useI18n } from "@/components/i18n/MessagesProvider";
 
 export function PlayingCard({
   card,
@@ -13,6 +16,7 @@ export function PlayingCard({
   small?: boolean;
   index?: number;
 }) {
+  const { messages } = useI18n();
   const className = `card${small ? " small" : ""}${hidden ? " back" : ""}`;
   const fan = index % 2 === 0 ? -2.5 : 2.5;
   const restY = index % 2 === 0 ? 0 : 4;
@@ -30,7 +34,7 @@ export function PlayingCard({
       <m.div
         className={className}
         role="img"
-        aria-label="Face-down card"
+        aria-label={messages.cards.faceDown}
         {...motionProps}
       />
     );
@@ -44,7 +48,7 @@ export function PlayingCard({
     <m.div
       className={`${className}${red ? " red" : ""}`}
       role="img"
-      aria-label={`${card.rank} of ${card.suit}`}
+      aria-label={`${card.rank} ${card.suit}`}
       {...motionProps}
     >
       <span className="card-corner">

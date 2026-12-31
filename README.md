@@ -36,6 +36,7 @@ This is the first playable version.
 | Framework | Next.js 16.5 App Router, React 19, TypeScript, Cache Components enabled |
 | UI primitives | `@ui-sdk/react` + `@ui-sdk/core` with a custom PreskOki theme |
 | Motion | `motion` (Motion for React) via `LazyMotion` + `m`, with Motion AI Kit (`/motion` skill and docs MCP) |
+| Languages | English and French via App Router `[lang]` routes, a locale proxy and server-loaded dictionaries |
 | Auth | Better Auth 1.7 with anonymous (guest) sessions |
 | Data | Prisma ORM 8 contract-first (`src/prisma/contract.prisma`) + PostgreSQL |
 | Local services | Docker Compose (PostgreSQL 17 on port 5433) |
@@ -79,6 +80,22 @@ Postgres instances on 5432.
 
 After editing `src/prisma/contract.prisma`, run `npm run contract:emit` and either
 `npm run db:update` (dev) or plan/apply a migration before deploying.
+
+## Languages
+
+The app is available in **English** (`/en`) and **French** (`/fr`).
+
+- `src/proxy.ts` redirects unprefixed URLs such as `/` and `/table/CODE` to the
+  visitor's locale, checking the `NEXT_LOCALE` cookie and then
+  `Accept-Language`.
+- UI copy lives in `src/i18n/messages/en.json` and `fr.json`. Both files must
+  keep the same structure; `src/i18n/messages.test.ts` checks parity.
+- Routes live under `src/app/[lang]/`. The server layout loads the dictionary
+  and passes it to the client `MessagesProvider`; components read copy and
+  formatting helpers through `useI18n()`.
+- API routes stay locale-neutral and return stable error codes, which the UI
+  translates. Ledger notes are stored as keys such as `ledger.rouletteBet`.
+- A language switcher in the headers preserves the current room and page.
 
 ## How the game logic is protected
 

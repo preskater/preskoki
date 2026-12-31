@@ -1,0 +1,482 @@
+{
+  "meta": {
+    "title": "PreskOki — bring the party, bet the Preskoins",
+    "description": "A playful, phone-first party casino for friends. Join by link, bet silly Preskoins on fast rounds, and unlock cosmetics. No real money, ever."
+  },
+  "common": {
+    "homeAria": "PreskOki home",
+    "howItWorks": "How it works",
+    "preskoins": "Preskoins",
+    "timeUp": "Time!",
+    "room": "Room",
+    "soloArcade": "Solo arcade",
+    "you": "You",
+    "host": "Host",
+    "backToParty": "Back to the party",
+    "language": "Language",
+    "switchToEnglish": "Switch to English",
+    "switchToFrench": "Switch to French",
+    "loadingTable": "Warming up the table…",
+    "genericError": "Something went sideways. Try again.",
+    "close": "Close",
+    "youSuffix": " (you)",
+    "seconds": "{seconds}s"
+  },
+  "errors": {
+    "AUTH": "Could not start a guest session. Refresh and try again.",
+    "ERROR": "That did not work. Try again.",
+    "SERVER_ERROR": "Something went sideways at the table. Try again.",
+    "NO_SESSION": "Your session has wandered off. Refresh and try again.",
+    "BAD_JSON": "That request did not make sense.",
+    "BAD_REQUEST": "Tell us which kind of room to open.",
+    "BAD_NAME": "Pick a name between 2 and 18 characters.",
+    "BAD_CODE": "That room code looks a little short.",
+    "BAD_BET": "Bets must be between 10 and 500 Preskoins.",
+    "BAD_OPTION": "Pick a real option.",
+    "BAD_ACTION": "That table action did not make sense.",
+    "BAD_GAME": "Pick a game from the list.",
+    "ALREADY_BET": "You already have a bet down for this round.",
+    "INSUFFICIENT_CHIPS": "Not enough Preskoins for that. Grab a free top-up!",
+    "NOT_LOW": "You only need a top-up under 200 Preskoins.",
+    "NO_PLAYER": "That player could not be found.",
+    "NO_ROOM": "No room with that code. Double-check the letters!",
+    "NO_ROUND": "No game is running yet.",
+    "NOT_IN_ROOM": "Join the room first!",
+    "SOLO_ROOM": "That room is for solo play.",
+    "HOST_ONLY": "Only the host can do that.",
+    "ROUND_ACTIVE": "Finish the current round before picking the next game.",
+    "ROUND_CLOSED": "This round is over.",
+    "CONFLICT": "The table moved on. Try again.",
+    "NO_BETS": "Somebody has to bet first!",
+    "NOT_YOUR_TURN": "Hold your horses — it is not your turn.",
+    "NOT_SEATED": "You are not playing this hand.",
+    "CANNOT_DOUBLE": "Doubling is only available on your first two cards.",
+    "DECK_EMPTY": "The shoe ran dry. Start a fresh round.",
+    "TABLE_FULL": "This table is full for the next hand.",
+    "NOT_PARTY": "That game is solo-only for now.",
+    "NOT_SOLO": "That game needs a party room.",
+    "CODE_BUSY": "Could not find a free room code. Try again."
+  },
+  "ledger": {
+    "welcome": "Welcome stack",
+    "topup": "Free top-up",
+    "rouletteBet": "Red or Black bet",
+    "roulettePayout": "Red or Black payout",
+    "blackjackBet": "Blackjack bet",
+    "blackjackDouble": "Blackjack double",
+    "blackjackPayout": "Blackjack payout",
+    "majorityBet": "Majority Rules bet",
+    "majorityPayout": "Majority Rules payout",
+    "slotsBet": "Lucky Reels spin",
+    "slotsWin": "Lucky Reels win"
+  },
+  "games": {
+    "majority": {
+      "name": "Majority Rules",
+      "tagline": "Outguess the group",
+      "description": "Pick a side of a silly question and bet on which side the room will pick. The crowd decides who gets paid."
+    },
+    "roulette": {
+      "name": "Red or Black",
+      "tagline": "One spin, big feelings",
+      "description": "Back a colour, green zero, or even a range. The little wheel decides who is grinning."
+    },
+    "blackjack": {
+      "name": "Blackjack",
+      "tagline": "Get closer to 21",
+      "description": "Hit, stand or double against the dealer. A natural blackjack pays 3 to 2."
+    },
+    "slots": {
+      "name": "Lucky Reels",
+      "tagline": "Three reels, zero patience",
+      "description": "A solo quick-spin with cherries, bells and a very dramatic seven. Two cherries pay too."
+    }
+  },
+  "cards": {
+    "faceDown": "Face-down card"
+  },
+  "home": {
+    "rules": {
+      "title": "How PreskOki works",
+      "description": "A tiny party casino with zero real-money nonsense.",
+      "steps": [
+        {
+          "title": "Pick a name, open a room.",
+          "body": "Share the link or code. Friends hop in without signing up."
+        },
+        {
+          "title": "Pick a game each round.",
+          "body": "The host chooses what the group plays next: Majority Rules, Red or Black, or Blackjack."
+        },
+        {
+          "title": "Bet silly Preskoins.",
+          "body": "Everyone starts with 1,000. Lose them and grab a free top-up whenever you are under 200."
+        },
+        {
+          "title": "No cash, no cash-out.",
+          "body": "Preskoins are pretend party chips. They are worth exactly zero real money — the fun is the whole payout."
+        }
+      ]
+    },
+    "hero": {
+      "eyebrow": "Play-money party casino",
+      "line1": "Bring the party.",
+      "line2a": "Bet the",
+      "marker1": "Preskoins",
+      "line3a": "not the",
+      "marker2": "rent",
+      "line3b": ".",
+      "lead": "Quick, silly casino-style rounds for you and your friends. Share a link, pick a game, and let the tiny wheel ruin someone's evening — safely, with pretend chips.",
+      "badges": [
+        "No signup to join",
+        "Phone-first",
+        "Zero cash value"
+      ]
+    },
+    "art": {
+      "bubbleA": "ROOM: PARTY 🎈",
+      "bubbleB": "+420 Preskoins",
+      "table": "Presko table",
+      "live": "live-ish",
+      "invited": "everyone's invited",
+      "noMoney": "0 real money"
+    },
+    "entry": {
+      "title": "Start the chaos",
+      "subtitle": "One name, then either open a room or crash someone else's.",
+      "roundsPill": "5–10 min rounds",
+      "partyTitle": "Open a party room",
+      "nameLabel": "Your party name",
+      "namePlaceholder": "e.g. DJ Presko",
+      "start": "Start a party room 🎈",
+      "starting": "Opening room…",
+      "partyHint": "You'll get a code and link to share. New players start with 1,000 Preskoins.",
+      "joinTitle": "Join with a code",
+      "codeLabel": "Room code",
+      "codePlaceholder": "ABCDE",
+      "join": "Join room",
+      "joining": "Joining…",
+      "joinHint": "Got a link? Open it and you'll land right in the room."
+    },
+    "solo": {
+      "eyebrow": "No friends online?",
+      "title": "Grab a quick solo round",
+      "description": "Same Preskoins, same fast rules. Solo tables are yours alone — whenever you want them.",
+      "soloOrParty": "Solo or party",
+      "partyOnly": "Party only",
+      "playSolo": "Play solo",
+      "dealingIn": "Dealing you in…",
+      "bringFriends": "Bring friends 👯"
+    },
+    "footer": [
+      "PreskOki is play-money only. Preskoins have no cash value.",
+      "Made for loud group chats and questionable decisions."
+    ],
+    "errors": {
+      "name": "Pick a party name first — two characters or more.",
+      "code": "Enter the room code a friend shared with you."
+    }
+  },
+  "gate": {
+    "missingTitle": "That room has vanished",
+    "missingBody": "The code {code} does not match an open room. Check the link with whoever invited you, or start a fresh party.",
+    "invitedTitle": "You're invited!",
+    "invitedBody": "Pick a party name and jump straight in. No signup, no email, no real money — just Preskoins.",
+    "roomPill": "Room {code}",
+    "nameLabel": "Your party name",
+    "namePlaceholder": "e.g. Lucky Lucy",
+    "join": "Join the room 🎉",
+    "joining": "Squeezing in…",
+    "hint": "Everyone starts with 1,000 Preskoins. Preskoins have zero cash value.",
+    "nameError": "Pick a name with at least two characters.",
+    "genericError": "Could not join this room."
+  },
+  "lobby": {
+    "pill": "Party room",
+    "title": "Bring the crew",
+    "subtitle": "Share the code or link. Friends join in one tap — no signup.",
+    "inviteLabel": "Invite link",
+    "inRoom": {
+      "one": "{count} in the room",
+      "other": "{count} in the room"
+    },
+    "hostPickerTitle": "You're hosting — pick a game",
+    "hostPickerSubtitle": "Everyone gets a moment to bet, then the round resolves. You can switch games after every round.",
+    "waitingTitle": "Waiting for {name}…",
+    "waitingBody": "The host is picking the first game. Stretch your thumbs, check your stack, talk some light trash.",
+    "waitingHint": "You'll see the table pop up here the second they choose.",
+    "roomCodeAria": "Room code {code}",
+    "copy": "Copy invite link 🔗",
+    "copied": "Link copied! ✓"
+  },
+  "table": {
+    "wallet": {
+      "title": "Your Preskoins",
+      "description": "Every spin, bet and free top-up lands here."
+    },
+    "topup": {
+      "message": "Running low? You have {chips} Preskoins. Grab {amount} free ones — no strings, no purchases.",
+      "button": "Free +{amount} 🪙",
+      "busy": "Topping up…"
+    },
+    "gamePicker": {
+      "pick": "Pick this one →",
+      "settingUp": "Setting up…"
+    },
+    "next": {
+      "pickTitle": "Pick the next game",
+      "pickSubtitle": "New round, fresh bets, same pile of Preskoins. What are we playing?",
+      "niceRound": "Nice round!",
+      "waitingHost": "Waiting for {name} to pick the next game.",
+      "soloAgainTitle": "Again? Go on then.",
+      "soloAgainSubtitle": "Pick your next solo round. Your Preskoins carry straight over.",
+      "soloSwitchTitle": "Switch it up",
+      "soloSwitchSubtitle": "Pick another solo game whenever you like — no stake is left hanging."
+    },
+    "retryError": "The table is being shy. Retrying…",
+    "connectionError": "Connection hiccup — still trying to reach the table.",
+    "copyError": "Could not copy automatically — long-press the link to copy it.",
+    "actionError": "That action did not land.",
+    "startGameError": "Could not start that game.",
+    "topupError": "Top-up failed.",
+    "copyInviteTitle": "Copy invite link"
+  },
+  "wallet": {
+    "stack": "Your stack",
+    "feelingFlush": "Feeling flush",
+    "freeTopup": "Free +{amount}",
+    "toppingUp": "Topping up…",
+    "hint": "Preskoins are pretend. No buying, no cashing out, no sad bank manager.",
+    "empty": "Your Preskoin history will show up here."
+  },
+  "roulette": {
+    "subtitleBetting": "Back a spot, then the host lets the wheel decide.",
+    "subtitleResult": "The wheel has spoken.",
+    "subtitleCancelled": "Nobody placed a bet — this spin took a nap.",
+    "closingIn": "Closing in",
+    "captionIdle": "37 pockets. One tiny ball. No real money.",
+    "colors": {
+      "red": "Red",
+      "black": "Black",
+      "green": "Green"
+    },
+    "options": {
+      "red": "Red",
+      "black": "Black",
+      "green": "Lucky zero",
+      "odd": "Odd",
+      "even": "Even",
+      "low": "1–18",
+      "high": "19–36"
+    },
+    "pays": "pays {pays}",
+    "chipLabel": "Chip size",
+    "tapSpot": "Tap a spot to put {amount} Preskoins on it. One bet per spin.",
+    "locked": "You're on {option} for {amount} Preskoins",
+    "lockedHint": "Bet locked. Hold tight for the spin — or wiggle your thumbs.",
+    "noBets": "The wheel needs at least one brave bet.",
+    "betsOnMat": {
+      "one": "{count} bet on the mat.",
+      "other": "{count} bets on the mat."
+    },
+    "spin": "Spin the wheel 🎡",
+    "spinning": "Spinning…",
+    "noLuck": "no luck",
+    "betRow": "{amount} on {option}",
+    "resultWin": "You called it! {amount} Preskoins are headed your way.",
+    "resultLose": "Oof. The little ball had other plans.",
+    "resultWatcher": "You watched from the sidelines — no Preskoins risked.",
+    "cancelled": "Nobody bet before the clock ran out. No harm, no Preskoins spent."
+  },
+  "blackjack": {
+    "subtitleBetting": "Put in a bet. Closest to 21 without going over wins.",
+    "subtitleYourTurn": "Your turn — hit or stand.",
+    "subtitleTheirTurn": "{name}'s turn — hit or stand.",
+    "subtitleDealing": "Dealing…",
+    "subtitleResult": "Dealer has played. Count the damage.",
+    "subtitleCancelled": "No bets this hand — the cards stay in the shoe.",
+    "turnEnds": "Turn ends in",
+    "dealingIn": "Dealing in",
+    "dealer": "Dealer",
+    "dealerWaits": "Dealer waits for bets…",
+    "noCards": "No cards yet",
+    "showing": "Showing {total}",
+    "bustWith": "Bust with {total}",
+    "total": "Total {total}",
+    "bust": "BUST!",
+    "yourBet": "Your bet",
+    "placeBet": "Place {amount} Preskoins",
+    "locked": "You're in for {amount} Preskoins",
+    "lockedHint": "Bet locked. Wait for the deal — no changing your mind now.",
+    "noBets": "The dealer needs at least one bet.",
+    "seatsReady": {
+      "one": "{count} seat ready.",
+      "other": "{count} seats ready."
+    },
+    "deal": "Deal the cards 🃏",
+    "dealing": "Dealing…",
+    "doubled": "Doubled",
+    "points": "{total} points",
+    "betDown": "Bet is down",
+    "playingNow": "Playing now…",
+    "standing": "Standing",
+    "bustStatus": "Bust",
+    "natural": "Natural 21!",
+    "waitingTurn": "Waiting for the turn",
+    "outcomes": {
+      "win": "Win!",
+      "lose": "Lost",
+      "push": "Push",
+      "blackjack": "Blackjack!"
+    },
+    "pushBack": "{amount} back",
+    "hit": "Hit",
+    "stand": "Stand",
+    "double": "Double",
+    "cancelled": "Nobody bet before the dealer's patience ran out."
+  },
+  "majority": {
+    "subtitleBetting": "Lock in a side. The option more of you pick is the winning side.",
+    "subtitleResult": "The room has spoken — loudly.",
+    "closingIn": "Closing in",
+    "eyebrow": "Silly question of the round",
+    "optionA": "Option A",
+    "optionB": "Option B",
+    "locked": "You're on “{option}” for {amount} Preskoins",
+    "lockedHint": "Locked in. Other votes stay secret until the reveal — no peeking, no copying.",
+    "betSize": "Bet size",
+    "pickSide": "Pick a side first ☝️",
+    "lockIn": "Lock in “{option}” for {amount}",
+    "note": "Your vote counts toward the majority. Pick with the herd, or be a chaotic lone wolf.",
+    "waitVotes": "Wait for at least one locked-in vote.",
+    "votesIn": {
+      "one": "{count} player has locked in.",
+      "other": "{count} players have locked in."
+    },
+    "reveal": "Reveal the room 🗳️",
+    "revealing": "Revealing…",
+    "cancelled": "Nobody locked in a vote before time ran out. No Preskoins spent.",
+    "room": "The room",
+    "noVotes": "Nobody has locked in yet. Be brave.",
+    "lockedVotes": {
+      "one": "{count} vote locked in. Sides stay hidden until the reveal.",
+      "other": "{count} votes locked in. Sides stay hidden until the reveal."
+    },
+    "lockedShort": "locked",
+    "votes": {
+      "one": "{count} vote",
+      "other": "{count} votes"
+    },
+    "tieBanner": "It's a tie! Every stake goes straight back.",
+    "winnerBanner": "“{option}” wins with {count} of {total} votes.",
+    "prompts": {
+      "pizza": {
+        "question": "Pineapple on pizza?",
+        "optionA": "Absolutely",
+        "optionB": "Never"
+      },
+      "toilet": {
+        "question": "Toilet paper hangs…",
+        "optionA": "Over the top",
+        "optionB": "Under, like a goblin"
+      },
+      "cereal": {
+        "question": "Cereal before milk, or milk before cereal?",
+        "optionA": "Cereal first",
+        "optionB": "Milk first"
+      },
+      "time": {
+        "question": "Wake up early or snooze five more times?",
+        "optionA": "Early bird",
+        "optionB": "Snooze button"
+      },
+      "sandwich": {
+        "question": "Is a hot dog a sandwich?",
+        "optionA": "It counts",
+        "optionB": "Not a chance"
+      },
+      "movies": {
+        "question": "Cinema snacks: sweet or salty?",
+        "optionA": "Sweet",
+        "optionB": "Salty"
+      },
+      "shower": {
+        "question": "Best thinking spot?",
+        "optionA": "Shower",
+        "optionB": "Bed at 2am"
+      },
+      "voice": {
+        "question": "Which is more embarrassing?",
+        "optionA": "Texting the wrong chat",
+        "optionB": "Waving at a stranger"
+      },
+      "pets": {
+        "question": "Who would win a staring contest?",
+        "optionA": "Cat",
+        "optionB": "Dog"
+      },
+      "fries": {
+        "question": "Fries in a milkshake?",
+        "optionA": "Surprisingly good",
+        "optionB": "Crime against food"
+      },
+      "party": {
+        "question": "Arrive at the party…",
+        "optionA": "First and proud",
+        "optionB": "Fashionably late"
+      },
+      "music": {
+        "question": "The aux cord goes to…",
+        "optionA": "The person with taste",
+        "optionB": "Whoever grabs it first"
+      },
+      "mornings": {
+        "question": "Alarm sound of choice?",
+        "optionA": "Gentle sunrise",
+        "optionB": "Air-raid siren"
+      },
+      "gifts": {
+        "question": "Better gift?",
+        "optionA": "Thoughtful and tiny",
+        "optionB": "Expensive and random"
+      },
+      "holiday": {
+        "question": "Best holiday vibe?",
+        "optionA": "Beach and nothing to do",
+        "optionB": "Snow and cocoa"
+      },
+      "weather": {
+        "question": "Rain or wind?",
+        "optionA": "Rain, curly hair be darned",
+        "optionB": "Wind, hold onto your hat"
+      }
+    }
+  },
+  "slots": {
+    "subtitle": "Three reels, one button, absolutely no patience required. Solo quick spin.",
+    "spins": {
+      "one": "{count} spin",
+      "other": "{count} spins"
+    },
+    "machine": "Lucky Reels 3000",
+    "lastBet": "Last bet {amount}",
+    "ready": "Ready when you are",
+    "busy": "Reels are doing their thing…",
+    "win": "{multiplier}× multiplier — +{payout} Preskoins!",
+    "lose": "No match this spin — the reels are feeling shy.",
+    "idle": "Pick a chip size and give it a spin.",
+    "spinCost": "Spin cost",
+    "spin": "Spin for {amount} Preskoins 🎰",
+    "spinning": "Spinning…",
+    "hint": "Two cherries pay 2×. Match all three for the big multipliers.",
+    "paytable": "Paytable",
+    "anyTwo": "🍒 any two cherries",
+    "symbols": {
+      "cherry": "Cherries",
+      "lemon": "Lemons",
+      "bell": "Bells",
+      "diamond": "Diamonds",
+      "seven": "Sevens"
+    }
+  }
+}

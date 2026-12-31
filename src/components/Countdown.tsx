@@ -1,16 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useI18n } from "@/components/i18n/MessagesProvider";
 
 export function Countdown({
   endsAt,
   totalMs = 30_000,
-  label = "Closing in",
+  label,
 }: {
   endsAt: number | null;
   totalMs?: number;
-  label?: string;
+  label: string;
 }) {
+  const { t, messages } = useI18n();
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
@@ -27,7 +29,11 @@ export function Countdown({
   return (
     <div className="countdown" aria-live="polite">
       <span>{label}</span>
-      <strong>{seconds > 0 ? `${seconds}s` : "Time!"}</strong>
+      <strong>
+        {seconds > 0
+          ? t(messages.common.seconds, { seconds })
+          : messages.common.timeUp}
+      </strong>
       <div className="countdown-bar" aria-hidden="true">
         <span style={{ width: `${percent}%` }} />
       </div>

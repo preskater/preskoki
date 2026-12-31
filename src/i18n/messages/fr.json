@@ -1,0 +1,482 @@
+{
+  "meta": {
+    "title": "PreskOki — ramène la fête, mise les Preskoins",
+    "description": "Un casino de fête ludique et pensé pour le mobile. Rejoins par lien, mise des Preskoins sur des manches rapides et débloque des cosmétiques. Aucun argent réel, jamais."
+  },
+  "common": {
+    "homeAria": "Accueil PreskOki",
+    "howItWorks": "Comment ça marche",
+    "preskoins": "Preskoins",
+    "timeUp": "Temps écoulé !",
+    "room": "Salon",
+    "soloArcade": "Arcade solo",
+    "you": "Toi",
+    "host": "Hôte",
+    "backToParty": "Retour à la fête",
+    "language": "Langue",
+    "switchToEnglish": "Passer en anglais",
+    "switchToFrench": "Passer en français",
+    "loadingTable": "On chauffe la table…",
+    "genericError": "Un truc a coincé. Réessaie.",
+    "close": "Fermer",
+    "youSuffix": " (toi)",
+    "seconds": "{seconds} s"
+  },
+  "errors": {
+    "AUTH": "Impossible de démarrer une session invité. Actualise et réessaie.",
+    "ERROR": "Ça n'a pas marché. Réessaie.",
+    "SERVER_ERROR": "Un truc a coincé à la table. Réessaie.",
+    "NO_SESSION": "Ta session s'est perdue. Actualise et réessaie.",
+    "BAD_JSON": "Cette requête n'avait pas de sens.",
+    "BAD_REQUEST": "Dis-nous quel type de salon ouvrir.",
+    "BAD_NAME": "Choisis un nom entre 2 et 18 caractères.",
+    "BAD_CODE": "Ce code de salon semble un peu court.",
+    "BAD_BET": "Les mises doivent être comprises entre 10 et 500 Preskoins.",
+    "BAD_OPTION": "Choisis une vraie option.",
+    "BAD_ACTION": "Cette action de table n'avait pas de sens.",
+    "BAD_GAME": "Choisis un jeu dans la liste.",
+    "ALREADY_BET": "Tu as déjà une mise sur cette manche.",
+    "INSUFFICIENT_CHIPS": "Pas assez de Preskoins pour ça. Prends un ravitaillement gratuit !",
+    "NOT_LOW": "Tu n'as besoin d'un ravitaillement que sous 200 Preskoins.",
+    "NO_PLAYER": "Ce joueur est introuvable.",
+    "NO_ROOM": "Aucun salon avec ce code. Vérifie les lettres !",
+    "NO_ROUND": "Aucun jeu n'est encore lancé.",
+    "NOT_IN_ROOM": "Rejoins d'abord le salon !",
+    "SOLO_ROOM": "Ce salon est réservé au jeu solo.",
+    "HOST_ONLY": "Seul l'hôte peut faire ça.",
+    "ROUND_ACTIVE": "Termine la manche en cours avant de choisir le prochain jeu.",
+    "ROUND_CLOSED": "Cette manche est terminée.",
+    "CONFLICT": "La table a avancé. Réessaie.",
+    "NO_BETS": "Il faut bien que quelqu'un mise d'abord !",
+    "NOT_YOUR_TURN": "Du calme — ce n'est pas ton tour.",
+    "NOT_SEATED": "Tu ne joues pas cette main.",
+    "CANNOT_DOUBLE": "Le doubler n'est possible que sur tes deux premières cartes.",
+    "DECK_EMPTY": "Le sabot est vide. Lance une nouvelle manche.",
+    "TABLE_FULL": "Cette table est complète pour la prochaine main.",
+    "NOT_PARTY": "Ce jeu est réservé au solo pour l'instant.",
+    "NOT_SOLO": "Ce jeu a besoin d'un salon de fête.",
+    "CODE_BUSY": "Impossible de trouver un code de salon libre. Réessaie."
+  },
+  "ledger": {
+    "welcome": "Pile de bienvenue",
+    "topup": "Ravitaillement gratuit",
+    "rouletteBet": "Mise Rouge ou Noir",
+    "roulettePayout": "Gain Rouge ou Noir",
+    "blackjackBet": "Mise Blackjack",
+    "blackjackDouble": "Doubler au Blackjack",
+    "blackjackPayout": "Gain Blackjack",
+    "majorityBet": "Mise Majorité royale",
+    "majorityPayout": "Gain Majorité royale",
+    "slotsBet": "Tour Lucky Reels",
+    "slotsWin": "Gain Lucky Reels"
+  },
+  "games": {
+    "majority": {
+      "name": "Majorité royale",
+      "tagline": "Déjoue le groupe",
+      "description": "Choisis un camp sur une question débile et mise sur celui que le salon va préférer. La foule décide qui encaisse."
+    },
+    "roulette": {
+      "name": "Rouge ou Noir",
+      "tagline": "Un tour, de grandes émotions",
+      "description": "Mise sur une couleur, le zéro vert ou une plage. La petite roue décide qui sourit."
+    },
+    "blackjack": {
+      "name": "Blackjack",
+      "tagline": "Approche-toi de 21",
+      "description": "Tire, reste ou double contre le croupier. Un blackjack naturel paie 3 pour 2."
+    },
+    "slots": {
+      "name": "Lucky Reels",
+      "tagline": "Trois rouleaux, zéro patience",
+      "description": "Un tour solo rapide avec des cerises, des cloches et un sept très dramatique. Deux cerises paient aussi."
+    }
+  },
+  "cards": {
+    "faceDown": "Carte face cachée"
+  },
+  "home": {
+    "rules": {
+      "title": "Comment marche PreskOki",
+      "description": "Un mini casino de fête avec zéro histoire d'argent réel.",
+      "steps": [
+        {
+          "title": "Choisis un nom, ouvre un salon.",
+          "body": "Partage le lien ou le code. Les amis débarquent sans inscription."
+        },
+        {
+          "title": "Choisis un jeu à chaque manche.",
+          "body": "L'hôte choisit ce que le groupe joue ensuite : Majorité royale, Rouge ou Noir ou Blackjack."
+        },
+        {
+          "title": "Mise des Preskoins débiles.",
+          "body": "Tout le monde commence avec 1 000. Tu les perds ? Prends un ravitaillement gratuit dès que tu passes sous 200."
+        },
+        {
+          "title": "Pas de cash, pas de retrait.",
+          "body": "Les Preskoins sont des jetons de fête en carton-pâte. Ils valent exactement zéro euro — le fun est le seul gain."
+        }
+      ]
+    },
+    "hero": {
+      "eyebrow": "Casino de fête en argent fictif",
+      "line1": "Ramène la fête.",
+      "line2a": "Mise les",
+      "marker1": "Preskoins",
+      "line3a": "pas le",
+      "marker2": "loyer",
+      "line3b": ".",
+      "lead": "Des manches de casino rapides et débiles pour toi et tes amis. Partage un lien, choisis un jeu et laisse la petite roue ruiner la soirée de quelqu'un — tranquillement, avec des jetons en carton.",
+      "badges": [
+        "Sans inscription",
+        "Pensé mobile",
+        "Zéro valeur réelle"
+      ]
+    },
+    "art": {
+      "bubbleA": "SALON : FÊTE 🎈",
+      "bubbleB": "+420 Preskoins",
+      "table": "Table Presko",
+      "live": "presque en direct",
+      "invited": "tout le monde est invité",
+      "noMoney": "0 argent réel"
+    },
+    "entry": {
+      "title": "Lance le chaos",
+      "subtitle": "Un nom, puis soit tu ouvres un salon, soit tu t'incrustes chez les autres.",
+      "roundsPill": "Manches de 5 à 10 min",
+      "partyTitle": "Ouvrir un salon de fête",
+      "nameLabel": "Ton nom de fête",
+      "namePlaceholder": "ex. DJ Presko",
+      "start": "Créer un salon de fête 🎈",
+      "starting": "Ouverture du salon…",
+      "partyHint": "Tu auras un code et un lien à partager. Les nouveaux joueurs commencent avec 1 000 Preskoins.",
+      "joinTitle": "Rejoindre avec un code",
+      "codeLabel": "Code du salon",
+      "codePlaceholder": "ABCDE",
+      "join": "Rejoindre",
+      "joining": "Connexion…",
+      "joinHint": "Tu as reçu un lien ? Ouvre-le et tu atterris direct dans le salon."
+    },
+    "solo": {
+      "eyebrow": "Personne en ligne ?",
+      "title": "Lance une manche solo rapide",
+      "description": "Mêmes Preskoins, mêmes règles rapides. Les tables solo sont à toi — quand tu veux.",
+      "soloOrParty": "Solo ou fête",
+      "partyOnly": "Fête uniquement",
+      "playSolo": "Jouer en solo",
+      "dealingIn": "On te distribue…",
+      "bringFriends": "Ramène des amis 👯"
+    },
+    "footer": [
+      "PreskOki est un jeu en argent fictif uniquement. Les Preskoins n'ont aucune valeur réelle.",
+      "Fait pour les groupes bruyants et les décisions douteuses."
+    ],
+    "errors": {
+      "name": "Choisis d'abord un nom de fête — deux caractères minimum.",
+      "code": "Entre le code du salon qu'un ami t'a partagé."
+    }
+  },
+  "gate": {
+    "missingTitle": "Ce salon s'est volatilisé",
+    "missingBody": "Le code {code} ne correspond à aucun salon ouvert. Vérifie le lien avec la personne qui t'a invité ou lance une nouvelle fête.",
+    "invitedTitle": "Tu es invité !",
+    "invitedBody": "Choisis un nom de fête et plonge dans l'ambiance. Sans inscription, sans e-mail, sans argent réel — juste des Preskoins.",
+    "roomPill": "Salon {code}",
+    "nameLabel": "Ton nom de fête",
+    "namePlaceholder": "ex. Lucky Lucy",
+    "join": "Rejoindre le salon 🎉",
+    "joining": "On se serre…",
+    "hint": "Tout le monde commence avec 1 000 Preskoins. Les Preskoins n'ont aucune valeur réelle.",
+    "nameError": "Choisis un nom d'au moins deux caractères.",
+    "genericError": "Impossible de rejoindre ce salon."
+  },
+  "lobby": {
+    "pill": "Salon de fête",
+    "title": "Ramène la troupe",
+    "subtitle": "Partage le code ou le lien. Les amis rejoignent en un geste — sans inscription.",
+    "inviteLabel": "Lien d'invitation",
+    "inRoom": {
+      "one": "{count} dans le salon",
+      "other": "{count} dans le salon"
+    },
+    "hostPickerTitle": "Tu es l'hôte — choisis un jeu",
+    "hostPickerSubtitle": "Chacun a un moment pour miser, puis la manche se résout. Tu peux changer de jeu après chaque manche.",
+    "waitingTitle": "En attente de {name}…",
+    "waitingBody": "L'hôte choisit le premier jeu. Dégourdis-toi les pouces, vérifie ta pile et prépare tes vannes.",
+    "waitingHint": "La table apparaîtra ici dès qu'il aura choisi.",
+    "roomCodeAria": "Code du salon {code}",
+    "copy": "Copier le lien d'invitation 🔗",
+    "copied": "Lien copié ! ✓"
+  },
+  "table": {
+    "wallet": {
+      "title": "Tes Preskoins",
+      "description": "Chaque tour, mise et ravitaillement gratuit arrive ici."
+    },
+    "topup": {
+      "message": "Tu es à sec ? Il te reste {chips} Preskoins. Prends {amount} jetons gratuits — sans conditions ni achat.",
+      "button": "+{amount} gratuits 🪙",
+      "busy": "Ravitaillement…"
+    },
+    "gamePicker": {
+      "pick": "Choisir celui-ci →",
+      "settingUp": "Préparation…"
+    },
+    "next": {
+      "pickTitle": "Choisis le prochain jeu",
+      "pickSubtitle": "Nouvelle manche, nouvelles mises, même pile de Preskoins. On joue à quoi ?",
+      "niceRound": "Belle manche !",
+      "waitingHost": "En attente de {name} pour choisir le prochain jeu.",
+      "soloAgainTitle": "Encore ? Vas-y.",
+      "soloAgainSubtitle": "Choisis ta prochaine manche solo. Tes Preskoins te suivent.",
+      "soloSwitchTitle": "Change de jeu",
+      "soloSwitchSubtitle": "Choisis un autre jeu solo quand tu veux — aucune mise n'est en suspens."
+    },
+    "retryError": "La table fait sa timide. Nouvel essai…",
+    "connectionError": "Petit accroc de connexion — on essaie encore de joindre la table.",
+    "copyError": "Impossible de copier automatiquement — appuie longuement sur le lien pour le copier.",
+    "actionError": "Cette action n'a pas abouti.",
+    "startGameError": "Impossible de lancer ce jeu.",
+    "topupError": "Le ravitaillement a échoué.",
+    "copyInviteTitle": "Copier le lien d'invitation"
+  },
+  "wallet": {
+    "stack": "Ta pile",
+    "feelingFlush": "La grande forme",
+    "freeTopup": "+{amount} gratuits",
+    "toppingUp": "Ravitaillement…",
+    "hint": "Les Preskoins sont fictifs. Aucun achat, aucun retrait, aucun banquier triste.",
+    "empty": "Ton historique de Preskoins apparaîtra ici."
+  },
+  "roulette": {
+    "subtitleBetting": "Mise sur une case, puis l'hôte laisse la roue décider.",
+    "subtitleResult": "La roue a parlé.",
+    "subtitleCancelled": "Personne n'a misé — ce tour a piqué du nez.",
+    "closingIn": "Clôture dans",
+    "captionIdle": "37 cases. Une petite bille. Aucun argent réel.",
+    "colors": {
+      "red": "Rouge",
+      "black": "Noir",
+      "green": "Vert"
+    },
+    "options": {
+      "red": "Rouge",
+      "black": "Noir",
+      "green": "Zéro chance",
+      "odd": "Impair",
+      "even": "Pair",
+      "low": "1–18",
+      "high": "19–36"
+    },
+    "pays": "paie {pays}",
+    "chipLabel": "Taille du jeton",
+    "tapSpot": "Touche une case pour miser {amount} Preskoins dessus. Une mise par tour.",
+    "locked": "Tu es sur {option} pour {amount} Preskoins",
+    "lockedHint": "Mise verrouillée. Tiens bon jusqu'au tour — ou fais tourner tes pouces.",
+    "noBets": "La roue a besoin d'au moins une mise courageuse.",
+    "betsOnMat": {
+      "one": "{count} mise sur le tapis.",
+      "other": "{count} mises sur le tapis."
+    },
+    "spin": "Lancer la roue 🎡",
+    "spinning": "La roue tourne…",
+    "noLuck": "pas de chance",
+    "betRow": "{amount} sur {option}",
+    "resultWin": "Bien vu ! {amount} Preskoins arrivent vers toi.",
+    "resultLose": "Aïe. La petite bille avait d'autres projets.",
+    "resultWatcher": "Tu as regardé depuis le bord de la piste — aucun Preskoin risqué.",
+    "cancelled": "Personne n'a misé avant la fin du chrono. Aucun mal, aucun Preskoin dépensé."
+  },
+  "blackjack": {
+    "subtitleBetting": "Pose une mise. Le plus proche de 21 sans dépasser gagne.",
+    "subtitleYourTurn": "À toi — tire ou reste.",
+    "subtitleTheirTurn": "Au tour de {name} — tire ou reste.",
+    "subtitleDealing": "Distribution…",
+    "subtitleResult": "Le croupier a joué. Compte les dégâts.",
+    "subtitleCancelled": "Aucune mise sur cette main — les cartes restent dans le sabot.",
+    "turnEnds": "Fin du tour dans",
+    "dealingIn": "Distribution dans",
+    "dealer": "Croupier",
+    "dealerWaits": "Le croupier attend les mises…",
+    "noCards": "Aucune carte pour l'instant",
+    "showing": "Montre {total}",
+    "bustWith": "Saute à {total}",
+    "total": "Total {total}",
+    "bust": "SAUTÉ !",
+    "yourBet": "Ta mise",
+    "placeBet": "Miser {amount} Preskoins",
+    "locked": "Tu es engagé pour {amount} Preskoins",
+    "lockedHint": "Mise verrouillée. Attends la distribution — plus de retour en arrière.",
+    "noBets": "Le croupier a besoin d'au moins une mise.",
+    "seatsReady": {
+      "one": "{count} joueur prêt.",
+      "other": "{count} joueurs prêts."
+    },
+    "deal": "Distribuer les cartes 🃏",
+    "dealing": "Distribution…",
+    "doubled": "Doublé",
+    "points": "{total} points",
+    "betDown": "Mise posée",
+    "playingNow": "En train de jouer…",
+    "standing": "Reste",
+    "bustStatus": "Sauté",
+    "natural": "21 naturel !",
+    "waitingTurn": "En attente de son tour",
+    "outcomes": {
+      "win": "Gagné !",
+      "lose": "Perdu",
+      "push": "Égalité",
+      "blackjack": "Blackjack !"
+    },
+    "pushBack": "{amount} rendus",
+    "hit": "Tirer",
+    "stand": "Rester",
+    "double": "Doubler",
+    "cancelled": "Personne n'a misé avant que le croupier perde patience."
+  },
+  "majority": {
+    "subtitleBetting": "Verrouille un camp. L'option choisie par le plus de joueurs gagne.",
+    "subtitleResult": "Le salon a parlé — fort.",
+    "closingIn": "Clôture dans",
+    "eyebrow": "Question débile de la manche",
+    "optionA": "Option A",
+    "optionB": "Option B",
+    "locked": "Tu es sur « {option} » pour {amount} Preskoins",
+    "lockedHint": "Verrouillé. Les autres votes restent secrets jusqu'à la révélation — pas de triche, pas de copiage.",
+    "betSize": "Montant de la mise",
+    "pickSide": "Choisis d'abord un camp ☝️",
+    "lockIn": "Verrouiller « {option} » pour {amount}",
+    "note": "Ton vote compte pour la majorité. Suis le troupeau ou sois un loup solitaire chaotique.",
+    "waitVotes": "Attends au moins un vote verrouillé.",
+    "votesIn": {
+      "one": "{count} joueur a verrouillé son vote.",
+      "other": "{count} joueurs ont verrouillé leur vote."
+    },
+    "reveal": "Révéler le salon 🗳️",
+    "revealing": "Révélation…",
+    "cancelled": "Personne n'a verrouillé de vote avant la fin du temps. Aucun Preskoin dépensé.",
+    "room": "Le salon",
+    "noVotes": "Personne n'a encore verrouillé son vote. Sois courageux.",
+    "lockedVotes": {
+      "one": "{count} vote verrouillé. Les camps restent cachés jusqu'à la révélation.",
+      "other": "{count} votes verrouillés. Les camps restent cachés jusqu'à la révélation."
+    },
+    "lockedShort": "verrouillé",
+    "votes": {
+      "one": "{count} vote",
+      "other": "{count} votes"
+    },
+    "tieBanner": "Égalité parfaite ! Chaque mise repart directement dans ta poche.",
+    "winnerBanner": "« {option} » gagne avec {count} voix sur {total}.",
+    "prompts": {
+      "pizza": {
+        "question": "Ananas sur la pizza ?",
+        "optionA": "Carrément",
+        "optionB": "Jamais"
+      },
+      "toilet": {
+        "question": "Le papier toilette se déroule…",
+        "optionA": "Par-dessus",
+        "optionB": "Par-dessous, comme un gobelin"
+      },
+      "cereal": {
+        "question": "Les céréales avant le lait, ou le lait avant les céréales ?",
+        "optionA": "Céréales d'abord",
+        "optionB": "Lait d'abord"
+      },
+      "time": {
+        "question": "Se lever tôt ou snoozer cinq fois de plus ?",
+        "optionA": "Lève-tôt",
+        "optionB": "Bouton snooze"
+      },
+      "sandwich": {
+        "question": "Un hot-dog, c'est un sandwich ?",
+        "optionA": "Ça compte",
+        "optionB": "Pas question"
+      },
+      "movies": {
+        "question": "Au cinéma : sucré ou salé ?",
+        "optionA": "Sucré",
+        "optionB": "Salé"
+      },
+      "shower": {
+        "question": "Meilleur endroit pour réfléchir ?",
+        "optionA": "La douche",
+        "optionB": "Le lit à 2 h du matin"
+      },
+      "voice": {
+        "question": "Le plus gênant ?",
+        "optionA": "Texter dans le mauvais groupe",
+        "optionB": "Saluer un inconnu"
+      },
+      "pets": {
+        "question": "Qui gagnerait un concours de regard ?",
+        "optionA": "Le chat",
+        "optionB": "Le chien"
+      },
+      "fries": {
+        "question": "Des frites dans un milkshake ?",
+        "optionA": "Étonnamment bon",
+        "optionB": "Crime contre la nourriture"
+      },
+      "party": {
+        "question": "Arriver à la fête…",
+        "optionA": "Le premier, fier de soi",
+        "optionB": "Mode fashionably late"
+      },
+      "music": {
+        "question": "Qui hérite du câble aux ?",
+        "optionA": "Celui qui a bon goût",
+        "optionB": "Le premier qui l'attrape"
+      },
+      "mornings": {
+        "question": "Sonnerie de réveil préférée ?",
+        "optionA": "Lever de soleil doux",
+        "optionB": "Sirène d'alerte aérienne"
+      },
+      "gifts": {
+        "question": "Meilleur cadeau ?",
+        "optionA": "Attentionné et minuscule",
+        "optionB": "Cher et aléatoire"
+      },
+      "holiday": {
+        "question": "Meilleure ambiance de vacances ?",
+        "optionA": "Plage et rien à faire",
+        "optionB": "Neige et chocolat chaud"
+      },
+      "weather": {
+        "question": "Pluie ou vent ?",
+        "optionA": "Pluie, tant pis pour les cheveux",
+        "optionB": "Vent, tiens bien ton chapeau"
+      }
+    }
+  },
+  "slots": {
+    "subtitle": "Trois rouleaux, un bouton, zéro patience. Un tour solo express.",
+    "spins": {
+      "one": "{count} tour",
+      "other": "{count} tours"
+    },
+    "machine": "Lucky Reels 3000",
+    "lastBet": "Dernière mise {amount}",
+    "ready": "Prêt quand tu veux",
+    "busy": "Les rouleaux font leur truc…",
+    "win": "Multiplicateur {multiplier}× — +{payout} Preskoins !",
+    "lose": "Aucune combinaison — les rouleaux sont timides.",
+    "idle": "Choisis un jeton et lance un tour.",
+    "spinCost": "Coût du tour",
+    "spin": "Tourner pour {amount} Preskoins 🎰",
+    "spinning": "Ça tourne…",
+    "hint": "Deux cerises paient 2×. Trois symboles identiques pour les gros multiplicateurs.",
+    "paytable": "Table des gains",
+    "anyTwo": "🍒 deux cerises",
+    "symbols": {
+      "cherry": "Cerises",
+      "lemon": "Citrons",
+      "bell": "Cloches",
+      "diamond": "Diamants",
+      "seven": "Sept"
+    }
+  }
+}

@@ -15,7 +15,7 @@ import {
   DialogTrigger,
 } from "@ui-sdk/react/dialog";
 import { GAME_LIST, type GameId } from "@/lib/games/types";
-import { ensureGuest, postJson } from "@/lib/client";
+import { ApiError, ensureGuest, postJson } from "@/lib/client";
 import {
   fadeUp,
   scaleIn,
@@ -23,6 +23,8 @@ import {
   springGentle,
   staggerChildren,
 } from "@/lib/motion-tokens";
+import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
+import { useI18n } from "@/components/i18n/MessagesProvider";
 
 interface MeResponse {
   me: { id: number; name: string; chips: number } | null;
@@ -32,6 +34,8 @@ type BusyKey = string | null;
 
 export function HomeClient() {
   const router = useRouter();
+  const { locale, messages, formatNumber, translateError } = useI18n();
+  const copy = messages.home;
   const [name, setName] = useState("");
   const [code, setCode] = useState("");
   const [me, setMe] = useState<MeResponse["me"]>(null);
@@ -58,10 +62,18 @@ export function HomeClient() {
   function validName(): string | null {
     const clean = name.trim();
     if (clean.length < 2) {
-      setError("Pick a party name first — two characters or more.");
+      setError(copy.errors.name);
       return null;
     }
     return clean;
+  }
+
+  function errorText(caught: unknown): string {
+    const code = caught instanceof ApiError ? caught.code : "ERROR";
+    return translateError(
+      code,
+      caught instanceof Error ? caught.message : messages.common.genericError,
+    );
   }
 
   async function run(key: string, work: () => Promise<void>) {
@@ -70,7 +82,7 @@ export function HomeClient() {
     try {
       await work();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Something went sideways. Try again.");
+      setError(errorText(caught));
     } finally {
       setBusy(null);
     }
@@ -85,7 +97,7 @@ export function HomeClient() {
         mode: "PARTY",
         name: clean,
       });
-      router.push(`/table/${response.room.code}`);
+      router.push(`/${locale}/table/${response.room.code}`);
     });
   }
 
@@ -94,7 +106,7 @@ export function HomeClient() {
     if (!clean) return;
     const roomCode = code.trim().toUpperCase();
     if (roomCode.length < 4) {
-      setError("Enter the room code a friend shared with you.");
+      setError(copy.errors.code);
       return;
     }
     await run("join", async () => {
@@ -103,7 +115,7 @@ export function HomeClient() {
         code: roomCode,
         name: clean,
       });
-      router.push(`/table/${response.room.code}`);
+      router.push(`/${locale}/table/${response.room.code}`);
     });
   }
 
@@ -117,72 +129,52 @@ export function HomeClient() {
         game,
         name: clean,
       });
-      router.push(`/table/${response.room.code}`);
+      router.push(`/${locale}/table/${response.room.code}`);
     });
   }
 
   return (
     <div className="app-shell home">
       <header className="site-header">
-        <Link href="/" className="brand" aria-label="PreskOki home">
+        <Link href={`/${locale}`} className="brand" aria-label={messages.common.homeAria}>
           <span className="brand-mark">P</span>
           <span className="brand-word">
             Presk<span>Oki</span>
           </span>
         </Link>
         <div className="header-actions">
+          <LocaleSwitcher />
           {me ? (
             <span className="pill pill-mint">
-              <span aria-hidden="true">🪙</span> {me.chips.toLocaleString("en-US")} Preskoins
+              <span aria-hidden="true">🪙</span> {formatNumber(me.chips)}{" "}
+              {messages.common.preskoins}
             </span>
           ) : null}
           <Dialog>
-            <DialogTrigger className="btn btn-ghost btn-sm">How it works</DialogTrigger>
+            <DialogTrigger className="btn btn-ghost btn-sm">
+              {messages.common.howItWorks}
+            </DialogTrigger>
             <DialogBackdrop className="dialog-backdrop" />
             <DialogContent className="dialog-panel">
               <div className="dialog-head">
                 <div>
-                  <DialogTitle>How PreskOki works</DialogTitle>
-                  <DialogDescription>
-                    A tiny party casino with zero real-money nonsense.
-                  </DialogDescription>
+                  <DialogTitle>{copy.rules.title}</DialogTitle>
+                  <DialogDescription>{copy.rules.description}</DialogDescription>
                 </div>
-                <DialogClose className="dialog-x" aria-label="Close">
+                <DialogClose className="dialog-x" aria-label={messages.common.close}>
                   ×
                 </DialogClose>
               </div>
               <ul className="rules-list">
-                <li>
-                  <span className="rules-num">1</span>
-                  <span>
-                    <strong>Pick a name, open a room.</strong>
-                    Share the link or code. Friends hop in without signing up.
-                  </span>
-                </li>
-                <li>
-                  <span className="rules-num">2</span>
-                  <span>
-                    <strong>Pick a game each round.</strong>
-                    The host chooses what the group plays next: Majority Rules,
-                    Red or Black, or Blackjack.
-                  </span>
-                </li>
-                <li>
-                  <span className="rules-num">3</span>
-                  <span>
-                    <strong>Bet silly Preskoins.</strong>
-                    Everyone starts with 1,000. Lose them and grab a free top-up
-                    whenever you are under 200.
-                  </span>
-                </li>
-                <li>
-                  <span className="rules-num">4</span>
-                  <span>
-                    <strong>No cash, no cash-out.</strong>
-                    Preskoins are pretend party chips. They are worth exactly zero
-                    real money — the fun is the whole payout.
-                  </span>
-                </li>
+                {copy.rules.steps.map((step, index) => (
+                  <li key={step.title}>
+                    <span className="rules-num">{index + 1}</span>
+                    <span>
+                      <strong>{step.title}</strong>
+                      {step.body}
+                    </span>
+                  </li>
+                ))}
               </ul>
             </DialogContent>
           </Dialog>
@@ -199,25 +191,29 @@ export function HomeClient() {
           >
             <m.div variants={fadeUp}>
               <span className="eyebrow">
-                <span aria-hidden="true">🎉</span> Play-money party casino
+                <span aria-hidden="true">🎉</span> {copy.hero.eyebrow}
               </span>
             </m.div>
             <m.h1 className="hero-title" variants={fadeUp}>
-              Bring the party.
+              {copy.hero.line1}
               <br />
-              Bet the <span className="marker">Preskoins</span>
+              {copy.hero.line2a} <span className="marker">{copy.hero.marker1}</span>
               <br />
-              not the <span className="marker marker-pink">rent</span>.
+              {copy.hero.line3a} <span className="marker marker-pink">{copy.hero.marker2}</span>
+              {copy.hero.line3b}
             </m.h1>
             <m.p className="hero-lead" variants={fadeUp}>
-              Quick, silly casino-style rounds for you and your friends. Share a
-              link, pick a game, and let the tiny wheel ruin someone&apos;s
-              evening — safely, with pretend chips.
+              {copy.hero.lead}
             </m.p>
             <m.div className="hero-badges" variants={fadeUp}>
-              <span className="pill pill-sun">No signup to join</span>
-              <span className="pill">Phone-first</span>
-              <span className="pill pill-mint">Zero cash value</span>
+              {copy.hero.badges.map((badge, index) => (
+                <span
+                  className={`pill${index === 0 ? " pill-sun" : index === 2 ? " pill-mint" : ""}`}
+                  key={badge}
+                >
+                  {badge}
+                </span>
+              ))}
             </m.div>
           </m.div>
 
@@ -234,12 +230,12 @@ export function HomeClient() {
               animate={{ opacity: 1, scale: 1, rotate: 6 }}
               transition={{ ...springBouncy, delay: 0.35 }}
             >
-              ROOM: PARTY 🎈
+              {copy.art.bubbleA}
             </m.span>
             <div className="art-table">
               <div className="art-table-head">
-                <span>Presko table</span>
-                <span>● live-ish</span>
+                <span>{copy.art.table}</span>
+                <span>● {copy.art.live}</span>
               </div>
               <div className="art-cards">
                 <div className="card red">
@@ -259,8 +255,8 @@ export function HomeClient() {
                 </div>
               </div>
               <div className="art-foot">
-                <span>everyone&apos;s invited</span>
-                <span>0 real money</span>
+                <span>{copy.art.invited}</span>
+                <span>{copy.art.noMoney}</span>
               </div>
             </div>
             <m.span
@@ -269,7 +265,7 @@ export function HomeClient() {
               animate={{ opacity: 1, scale: 1, rotate: -5 }}
               transition={{ ...springBouncy, delay: 0.48 }}
             >
-              +420 Preskoins
+              {copy.art.bubbleB}
             </m.span>
           </m.div>
         </section>
@@ -283,24 +279,24 @@ export function HomeClient() {
         >
           <div className="entry-head">
             <div>
-              <h2 id="entry-title">Start the chaos</h2>
-              <p>One name, then either open a room or crash someone else&apos;s.</p>
+              <h2 id="entry-title">{copy.entry.title}</h2>
+              <p>{copy.entry.subtitle}</p>
             </div>
-            <span className="pill pill-grape">5–10 min rounds</span>
+            <span className="pill pill-grape">{copy.entry.roundsPill}</span>
           </div>
 
           <div className="entry-grid">
             <div className="entry-box">
-              <h3>Open a party room</h3>
+              <h3>{copy.entry.partyTitle}</h3>
               <label className="field-label" htmlFor="party-name">
-                Your party name
+                {copy.entry.nameLabel}
               </label>
               <input
                 id="party-name"
                 className="text-input"
                 value={name}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="e.g. DJ Presko"
+                placeholder={copy.entry.namePlaceholder}
                 maxLength={18}
                 autoComplete="nickname"
               />
@@ -309,27 +305,24 @@ export function HomeClient() {
                 onClick={startParty}
                 disabled={busy !== null}
               >
-                {busy === "party" ? "Opening room…" : "Start a party room 🎈"}
+                {busy === "party" ? copy.entry.starting : copy.entry.start}
               </Button>
-              <p className="form-hint">
-                You&apos;ll get a code and link to share. New players start with
-                1,000 Preskoins.
-              </p>
+              <p className="form-hint">{copy.entry.partyHint}</p>
             </div>
 
             <div className="entry-box">
-              <h3>Join with a code</h3>
+              <h3>{copy.entry.joinTitle}</h3>
               <div className="entry-row">
                 <div className="grow">
                   <label className="field-label" htmlFor="room-code">
-                    Room code
+                    {copy.entry.codeLabel}
                   </label>
                   <input
                     id="room-code"
                     className="text-input code-input"
                     value={code}
                     onChange={(event) => setCode(event.target.value.toUpperCase())}
-                    placeholder="ABCDE"
+                    placeholder={copy.entry.codePlaceholder}
                     maxLength={6}
                     autoCapitalize="characters"
                     autoCorrect="off"
@@ -341,12 +334,10 @@ export function HomeClient() {
                   onClick={joinParty}
                   disabled={busy !== null}
                 >
-                  {busy === "join" ? "Joining…" : "Join room"}
+                  {busy === "join" ? copy.entry.joining : copy.entry.join}
                 </Button>
               </div>
-              <p className="form-hint">
-                Got a link? Open it and you&apos;ll land right in the room.
-              </p>
+              <p className="form-hint">{copy.entry.joinHint}</p>
             </div>
           </div>
 
@@ -360,13 +351,10 @@ export function HomeClient() {
         <section className="solo-section" aria-labelledby="solo-title">
           <div className="section-heading">
             <div>
-              <span className="eyebrow">No friends online?</span>
-              <h2 id="solo-title">Grab a quick solo round</h2>
+              <span className="eyebrow">{copy.solo.eyebrow}</span>
+              <h2 id="solo-title">{copy.solo.title}</h2>
             </div>
-            <p>
-              Same Preskoins, same fast rules. Solo tables are yours alone —
-              whenever you want them.
-            </p>
+            <p>{copy.solo.description}</p>
           </div>
 
           <div className="game-grid-home">
@@ -386,25 +374,23 @@ export function HomeClient() {
                 </span>
                 <div>
                   <div className="game-card-tag">
-                    {game.solo ? "Solo or party" : "Party only"}
+                    {game.solo ? copy.solo.soloOrParty : copy.solo.partyOnly}
                   </div>
-                  <h3 className="game-card-title">{game.name}</h3>
+                  <h3 className="game-card-title">{messages.games[game.id].name}</h3>
                 </div>
-                <p className="game-card-copy">{game.description}</p>
+                <p className="game-card-copy">{messages.games[game.id].description}</p>
                 <Button
                   className={
-                    game.solo
-                      ? "btn btn-mint btn-sm btn-block"
-                      : "btn btn-sm btn-block"
+                    game.solo ? "btn btn-mint btn-sm btn-block" : "btn btn-sm btn-block"
                   }
                   onClick={() => playSolo(game.id)}
                   disabled={!game.solo || busy !== null}
                 >
                   {game.solo
                     ? busy === `solo-${game.id}`
-                      ? "Dealing you in…"
-                      : "Play solo"
-                    : "Bring friends 👯"}
+                      ? copy.solo.dealingIn
+                      : copy.solo.playSolo
+                    : copy.solo.bringFriends}
                 </Button>
               </m.article>
             ))}
@@ -413,8 +399,8 @@ export function HomeClient() {
       </main>
 
       <footer className="home-footer">
-        <span>PreskOki is play-money only. Preskoins have no cash value.</span>
-        <span>Made for loud group chats and questionable decisions.</span>
+        <span>{copy.footer[0]}</span>
+        <span>{copy.footer[1]}</span>
       </footer>
     </div>
   );

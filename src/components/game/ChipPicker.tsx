@@ -9,13 +9,13 @@ export function ChipPicker({
   onChange,
   balance,
   disabled = false,
-  label = "Chip size",
+  label,
 }: {
   value: number;
   onChange: (value: number) => void;
   balance: number;
   disabled?: boolean;
-  label?: string;
+  label: string;
 }) {
   return (
     <div className="chip-row" role="group" aria-label={label}>

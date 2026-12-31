@@ -9,14 +9,8 @@ import { Countdown } from "@/components/Countdown";
 import { ChipPicker } from "@/components/game/ChipPicker";
 import { PlayingCard } from "@/components/game/PlayingCard";
 import { springBouncy } from "@/lib/motion-tokens";
+import { useI18n } from "@/components/i18n/MessagesProvider";
 import type { StageBaseProps } from "@/components/game/shared";
-
-const OUTCOME_LABEL = {
-  win: "Win!",
-  lose: "Lost",
-  push: "Push",
-  blackjack: "Blackjack!",
-} as const;
 
 export function BlackjackStage({
   state,
@@ -25,6 +19,8 @@ export function BlackjackStage({
   act,
   busy,
 }: StageBaseProps & { state: BlackjackView }) {
+  const { messages, t, plural, formatNumber } = useI18n();
+  const copy = messages.blackjack;
   const [chip, setChip] = useState(20);
   const mySeat = state.players.find((player) => player.playerId === me.id);
   const current = state.players.find(
@@ -49,24 +45,26 @@ export function BlackjackStage({
             <span className="emoji" aria-hidden="true">
               🃏
             </span>
-            Blackjack
+            {messages.games.blackjack.name}
           </h2>
           <p className="stage-sub">
             {betting
-              ? "Put in a bet. Closest to 21 without going over wins."
+              ? copy.subtitleBetting
               : playing
                 ? current
-                  ? `${current.playerId === me.id ? "Your" : `${current.name}'s`} turn — hit or stand.`
-                  : "Dealing…"
+                  ? current.playerId === me.id
+                    ? copy.subtitleYourTurn
+                    : t(copy.subtitleTheirTurn, { name: current.name })
+                  : copy.subtitleDealing
                 : result
-                  ? "Dealer has played. Count the damage."
-                  : "No bets this hand — the cards stay in the shoe."}
+                  ? copy.subtitleResult
+                  : copy.subtitleCancelled}
           </p>
         </div>
         {betting || (playing && state.turnMs !== null) ? (
           <Countdown
             endsAt={state.endsAt}
-            label={playing ? "Turn ends in" : "Dealing in"}
+            label={playing ? copy.turnEnds : copy.dealingIn}
           />
         ) : null}
       </div>
@@ -74,9 +72,9 @@ export function BlackjackStage({
       <div className="blackjack-layout">
         <div className="dealer-zone">
           <div className="zone-label">
-            <span>Dealer</span>
+            <span>{copy.dealer}</span>
             {result && dealerTotal !== null ? (
-              <span>{dealerTotal > 21 ? "BUST!" : `${dealerTotal}`}</span>
+              <span>{dealerTotal > 21 ? copy.bust : `${dealerTotal}`}</span>
             ) : null}
           </div>
           {state.dealer.length > 0 ? (
@@ -97,18 +95,18 @@ export function BlackjackStage({
           ) : (
             <div className="hand">
               <span style={{ opacity: 0.7, fontWeight: 700 }}>
-                Dealer waits for bets…
+                {copy.dealerWaits}
               </span>
             </div>
           )}
           <div className="dealer-total">
             {dealerTotal === null
-              ? "No cards yet"
+              ? copy.noCards
               : state.holeHidden
-                ? `Showing ${dealerTotal}`
+                ? t(copy.showing, { total: formatNumber(dealerTotal) })
                 : dealerTotal > 21
-                  ? `Bust with ${dealerTotal}`
-                  : `Total ${dealerTotal}`}
+                  ? t(copy.bustWith, { total: formatNumber(dealerTotal) })
+                  : t(copy.total, { total: formatNumber(dealerTotal) })}
           </div>
         </div>
 
@@ -122,20 +120,22 @@ export function BlackjackStage({
                     onChange={setChip}
                     balance={me.chips}
                     disabled={busy}
-                    label="Your bet"
+                    label={copy.yourBet}
                   />
                   <Button
                     className="btn btn-primary"
                     onClick={() => act({ type: "bet", amount: chip })}
                     disabled={busy || chip > me.chips}
                   >
-                    Place {chip} Preskoins
+                    {t(copy.placeBet, { amount: formatNumber(chip) })}
                   </Button>
                 </>
               ) : (
                 <div className="locked-card">
-                  <strong>You&apos;re in for {mySeat.bet} Preskoins</strong>
-                  <p>Bet locked. Wait for the deal — no changing your mind now.</p>
+                  <strong>
+                    {t(copy.locked, { amount: formatNumber(mySeat.bet) })}
+                  </strong>
+                  <p>{copy.lockedHint}</p>
                 </div>
               )}
 
@@ -143,15 +143,15 @@ export function BlackjackStage({
                 <div className="game-controls" style={{ marginTop: 4 }}>
                   <p>
                     {state.players.length === 0
-                      ? "The dealer needs at least one bet."
-                      : `${state.players.length} seat${state.players.length === 1 ? "" : "s"} ready.`}
+                      ? copy.noBets
+                      : plural(state.players.length, copy.seatsReady)}
                   </p>
                   <Button
                     className="btn btn-mint"
                     onClick={() => act({ type: "deal" })}
                     disabled={busy || state.players.length === 0}
                   >
-                    {busy ? "Dealing…" : "Deal the cards 🃏"}
+                    {busy ? copy.dealing : copy.deal}
                   </Button>
                 </div>
               ) : null}
@@ -171,15 +171,17 @@ export function BlackjackStage({
                 >
                   <div className="seat-head">
                     <span className="seat-name">
-                      {seat.playerId === me.id ? "You" : seat.name}
+                      {seat.playerId === me.id ? messages.common.you : seat.name}
                     </span>
-                    {seat.doubled ? <span className="pill">Doubled</span> : null}
+                    {seat.doubled ? <span className="pill">{copy.doubled}</span> : null}
                     {!betting ? (
                       <span className="seat-total">
-                        {total !== null ? `${total} points` : ""}
+                        {total !== null
+                          ? t(copy.points, { total: formatNumber(total) })
+                          : ""}
                       </span>
                     ) : null}
-                    <span className="seat-bet">{seat.bet} 🪙</span>
+                    <span className="seat-bet">{formatNumber(seat.bet)} 🪙</span>
                   </div>
 
                   {!betting && seat.cards.length > 0 ? (
@@ -197,7 +199,7 @@ export function BlackjackStage({
 
                   <div className="seat-foot">
                     {betting ? (
-                      <span className="seat-hint">Bet is down</span>
+                      <span className="seat-hint">{copy.betDown}</span>
                     ) : seat.outcome ? (
                       <m.span
                         className={`outcome ${seat.outcome}`}
@@ -205,23 +207,25 @@ export function BlackjackStage({
                         animate={{ opacity: 1, scale: 1, rotate: 0 }}
                         transition={springBouncy}
                       >
-                        {OUTCOME_LABEL[seat.outcome]}
+                        {copy.outcomes[seat.outcome]}
                         {seat.outcome === "win" || seat.outcome === "blackjack"
-                          ? ` +${seat.payout ?? 0}`
+                          ? ` +${formatNumber(seat.payout ?? 0)}`
                           : seat.outcome === "push"
-                            ? ` · ${seat.payout ?? 0} back`
+                            ? ` · ${t(copy.pushBack, {
+                                amount: formatNumber(seat.payout ?? 0),
+                              })}`
                             : ""}
                       </m.span>
                     ) : active ? (
-                      <span className="seat-hint">Playing now…</span>
+                      <span className="seat-hint">{copy.playingNow}</span>
                     ) : seat.status === "bust" ? (
-                      <span className="seat-hint">Bust</span>
+                      <span className="seat-hint">{copy.bustStatus}</span>
                     ) : seat.status === "stood" ? (
-                      <span className="seat-hint">Standing</span>
+                      <span className="seat-hint">{copy.standing}</span>
                     ) : seat.status === "blackjack" ? (
-                      <span className="seat-hint">Natural 21!</span>
+                      <span className="seat-hint">{copy.natural}</span>
                     ) : (
-                      <span className="seat-hint">Waiting for the turn</span>
+                      <span className="seat-hint">{copy.waitingTurn}</span>
                     )}
                   </div>
 
@@ -232,21 +236,21 @@ export function BlackjackStage({
                         onClick={() => act({ type: "hit" })}
                         disabled={busy}
                       >
-                        Hit
+                        {copy.hit}
                       </Button>
                       <Button
                         className="btn btn-secondary btn-sm"
                         onClick={() => act({ type: "stand" })}
                         disabled={busy}
                       >
-                        Stand
+                        {copy.stand}
                       </Button>
                       <Button
                         className="btn btn-mint btn-sm"
                         onClick={() => act({ type: "double" })}
                         disabled={busy || !canDouble}
                       >
-                        Double
+                        {copy.double}
                       </Button>
                     </div>
                   ) : null}
@@ -257,7 +261,7 @@ export function BlackjackStage({
 
           {state.phase === "cancelled" ? (
             <div className="round-banner neutral" style={{ marginTop: 14 }}>
-              <p>Nobody bet before the dealer&apos;s patience ran out.</p>
+              <p>{copy.cancelled}</p>
             </div>
           ) : null}
         </div>

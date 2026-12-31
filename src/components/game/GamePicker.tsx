@@ -1,6 +1,7 @@
 "use client";
 
 import type { GameId, GameMeta } from "@/lib/games/types";
+import { useI18n } from "@/components/i18n/MessagesProvider";
 
 export function GamePicker({
   games,
@@ -17,6 +18,9 @@ export function GamePicker({
   title: string;
   subtitle: string;
 }) {
+  const { messages } = useI18n();
+  const copy = messages.table.gamePicker;
+
   return (
     <section className="panel game-picker">
       <h2>{title}</h2>
@@ -34,10 +38,10 @@ export function GamePicker({
             <span className="emoji" aria-hidden="true">
               {game.emoji}
             </span>
-            <span className="name">{game.name}</span>
-            <span className="desc">{game.tagline}</span>
+            <span className="name">{messages.games[game.id].name}</span>
+            <span className="desc">{messages.games[game.id].tagline}</span>
             <span className="pick-cta">
-              {busyGame === game.id ? "Setting up…" : "Pick this one →"}
+              {busyGame === game.id ? copy.settingUp : copy.pick}
             </span>
           </button>
         ))}

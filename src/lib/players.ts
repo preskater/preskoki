@@ -38,7 +38,7 @@ export async function ensurePlayer(userId: string, name?: string | null) {
         playerId: player.id,
         amount: STARTING_CHIPS,
         kind: "welcome",
-        note: "Welcome stack",
+        note: "ledger.welcome",
       });
       return player;
     });
@@ -145,7 +145,7 @@ export async function topUpPlayer(playerId: number) {
       playerId,
       amount: TOP_UP_AMOUNT,
       kind: "topup",
-      note: "Free top-up",
+      note: "ledger.topup",
     });
     return updated;
   });

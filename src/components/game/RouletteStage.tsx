@@ -3,10 +3,7 @@
 import { useState } from "react";
 import * as m from "motion/react-m";
 import type { RouletteView } from "@/lib/games";
-import {
-  ROULETTE_OPTIONS,
-  rouletteOptionLabel,
-} from "@/lib/games/roulette";
+import { ROULETTE_OPTIONS } from "@/lib/games/roulette";
 import { Button } from "@ui-sdk/react/button";
 import {
   EASE_OUT,
@@ -16,6 +13,7 @@ import {
 } from "@/lib/motion-tokens";
 import { Countdown } from "@/components/Countdown";
 import { ChipPicker } from "@/components/game/ChipPicker";
+import { useI18n } from "@/components/i18n/MessagesProvider";
 import type { StageBaseProps } from "@/components/game/shared";
 
 export function RouletteStage({
@@ -25,6 +23,8 @@ export function RouletteStage({
   act,
   busy,
 }: StageBaseProps & { state: RouletteView }) {
+  const { messages, t, plural, formatNumber } = useI18n();
+  const copy = messages.roulette;
   const [chip, setChip] = useState(20);
   const myBet = state.bets.find((bet) => bet.playerId === me.id);
   const betting = state.phase === "betting";
@@ -42,17 +42,17 @@ export function RouletteStage({
             <span className="emoji" aria-hidden="true">
               🎡
             </span>
-            Red or Black
+            {messages.games.roulette.name}
           </h2>
           <p className="stage-sub">
             {betting
-              ? "Back a spot, then the host lets the wheel decide."
+              ? copy.subtitleBetting
               : result
-                ? "The wheel has spoken."
-                : "Nobody placed a bet — this spin took a nap."}
+                ? copy.subtitleResult
+                : copy.subtitleCancelled}
           </p>
         </div>
-        {betting ? <Countdown endsAt={state.endsAt} /> : null}
+        {betting ? <Countdown endsAt={state.endsAt} label={copy.closingIn} /> : null}
       </div>
 
       <div className="roulette-layout">
@@ -94,10 +94,10 @@ export function RouletteStage({
           </m.div>
           <p className="wheel-caption">
             {result
-              ? `${result.color.toUpperCase()} ${result.number} · ${result.winning
-                  .map((option) => rouletteOptionLabel(option))
+              ? `${copy.colors[result.color]} ${result.number} · ${result.winning
+                  .map((option) => copy.options[option])
                   .join(" · ")}`
-              : "37 pockets. One tiny ball. No real money."}
+              : copy.captionIdle}
           </p>
         </div>
 
@@ -111,6 +111,7 @@ export function RouletteStage({
                     onChange={setChip}
                     balance={me.chips}
                     disabled={busy}
+                    label={copy.chipLabel}
                   />
                   <div className="option-grid" style={{ marginTop: 12 }}>
                     {ROULETTE_OPTIONS.map((option) => (
@@ -134,23 +135,25 @@ export function RouletteStage({
                           {option.emoji}
                         </span>
                         <span className="option-text">
-                          <strong>{option.label}</strong>
-                          <small>pays {option.pays}</small>
+                          <strong>{copy.options[option.id]}</strong>
+                          <small>{t(copy.pays, { pays: option.pays })}</small>
                         </span>
                       </m.button>
                     ))}
                   </div>
                   <p className="form-hint" style={{ marginTop: 10 }}>
-                    Tap a spot to put {chip} Preskoins on it. One bet per spin.
+                    {t(copy.tapSpot, { amount: formatNumber(chip) })}
                   </p>
                 </>
               ) : (
                 <div className="locked-card">
                   <strong>
-                    You&apos;re on {rouletteOptionLabel(myBet.option)} for{" "}
-                    {myBet.amount} Preskoins
+                    {t(copy.locked, {
+                      option: copy.options[myBet.option],
+                      amount: formatNumber(myBet.amount),
+                    })}
                   </strong>
-                  <p>Bet locked. Hold tight for the spin — or wiggle your thumbs.</p>
+                  <p>{copy.lockedHint}</p>
                 </div>
               )}
             </>
@@ -160,15 +163,15 @@ export function RouletteStage({
             <div className="game-controls">
               <p>
                 {state.bets.length === 0
-                  ? "The wheel needs at least one brave bet."
-                  : `${state.bets.length} bet${state.bets.length === 1 ? "" : "s"} on the mat.`}
+                  ? copy.noBets
+                  : plural(state.bets.length, copy.betsOnMat)}
               </p>
               <Button
                 className="btn btn-primary"
                 onClick={() => act({ type: "spin" })}
                 disabled={!canSpin}
               >
-                {busy ? "Spinning…" : "Spin the wheel 🎡"}
+                {busy ? copy.spinning : copy.spin}
               </Button>
             </div>
           ) : null}
@@ -190,16 +193,21 @@ export function RouletteStage({
                     }}
                   >
                     <span className="bet-name">
-                      {bet.playerId === me.id ? "You" : bet.name}
+                      {bet.playerId === me.id ? messages.common.you : bet.name}
                     </span>
                     <span>
-                      {bet.amount} on {rouletteOptionLabel(bet.option)}
+                      {t(copy.betRow, {
+                        amount: formatNumber(bet.amount),
+                        option: copy.options[bet.option],
+                      })}
                     </span>
                     {isResult ? (
                       <span
                         className={`payout-badge${(payout ?? 0) === 0 ? " loss" : ""}`}
                       >
-                        {(payout ?? 0) > 0 ? `+${payout}` : "no luck"}
+                        {(payout ?? 0) > 0
+                          ? `+${formatNumber(payout ?? 0)}`
+                          : copy.noLuck}
                       </span>
                     ) : (
                       <span className="bet-amount">{bet.amount}</span>
@@ -224,13 +232,14 @@ export function RouletteStage({
               <p>
                 {myBet
                   ? myPayout && myPayout > 0
-                    ? `You called it! ${myPayout} Preskoins are headed your way.`
-                    : "Oof. The little ball had other plans."
-                  : "You watched from the sidelines — no Preskoins risked."}
+                    ? t(copy.resultWin, { amount: formatNumber(myPayout) })
+                    : copy.resultLose
+                  : copy.resultWatcher}
               </p>
               {myBet && myPayout ? (
                 <span className="payout-badge">
-                  {myPayout > 0 ? `+${myPayout}` : "0"} Preskoins
+                  {myPayout > 0 ? `+${formatNumber(myPayout)}` : "0"}{" "}
+                  {messages.common.preskoins}
                 </span>
               ) : null}
             </m.div>
@@ -238,7 +247,7 @@ export function RouletteStage({
 
           {state.phase === "cancelled" ? (
             <div className="round-banner neutral" style={{ marginTop: 14 }}>
-              <p>Nobody bet before the clock ran out. No harm, no Preskoins spent.</p>
+              <p>{copy.cancelled}</p>
             </div>
           ) : null}
         </div>

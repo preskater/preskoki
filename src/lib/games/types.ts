@@ -6,10 +6,7 @@ export type GamePhase = "betting" | "playing" | "result" | "cancelled";
 
 export interface GameMeta {
   id: GameId;
-  name: string;
   emoji: string;
-  tagline: string;
-  description: string;
   party: boolean;
   solo: boolean;
   accent: string;
@@ -18,44 +15,28 @@ export interface GameMeta {
 export const GAMES: Record<GameId, GameMeta> = {
   majority: {
     id: "majority",
-    name: "Majority Rules",
     emoji: "🗳️",
-    tagline: "Outguess the group",
-    description:
-      "Pick a side of a silly question and bet on which side the room will pick. The crowd decides who gets paid.",
     party: true,
     solo: false,
     accent: "grape",
   },
   roulette: {
     id: "roulette",
-    name: "Red or Black",
     emoji: "🎡",
-    tagline: "One spin, big feelings",
-    description:
-      "Back a colour, green zero, or even a range. The little wheel decides who is grinning.",
     party: true,
     solo: true,
     accent: "tomato",
   },
   blackjack: {
     id: "blackjack",
-    name: "Blackjack",
     emoji: "🃏",
-    tagline: "Get closer to 21",
-    description:
-      "Hit, stand or double against the dealer. A natural blackjack pays 3 to 2.",
     party: true,
     solo: true,
     accent: "mint",
   },
   slots: {
     id: "slots",
-    name: "Lucky Reels",
     emoji: "🍒",
-    tagline: "Three reels, zero patience",
-    description:
-      "A solo quick-spin with cherries, bells and a very dramatic seven. Two cherries pay too.",
     party: false,
     solo: true,
     accent: "sun",

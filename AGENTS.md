@@ -33,6 +33,16 @@ lightweight `m` components under the `LazyMotion` + `MotionConfig` provider in
 `src/lib/motion-tokens.ts`). Do not import `motion` components directly while
 `LazyMotion strict` is active. Keep animations on transform and opacity.
 
+## Internationalization
+
+All user-facing text belongs in both `src/i18n/messages/en.json` and
+`src/i18n/messages/fr.json`; keep their structures identical (tests check
+parity). Client components read copy and locale-aware formatting through
+`useI18n()`. Server APIs return stable error codes rather than localized
+strings, and ledger `note` fields store translation keys. Pages live under
+`src/app/[lang]/`; `src/proxy.ts` handles locale detection and redirects.
+When adding a page link, include the current `locale` prefix.
+
 ## PreskOki notes
 
 - The app data contract is `src/prisma/contract.prisma` (Prisma ORM 8). After

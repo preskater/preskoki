@@ -30,6 +30,8 @@ import { MajorityStage } from "@/components/game/MajorityStage";
 import { RouletteStage } from "@/components/game/RouletteStage";
 import { SlotsStage } from "@/components/game/SlotsStage";
 import { WalletPanel } from "@/components/WalletPanel";
+import { LocaleSwitcher } from "@/components/i18n/LocaleSwitcher";
+import { useI18n } from "@/components/i18n/MessagesProvider";
 
 type ViewPhase = "loading" | "ready" | "join" | "missing";
 
@@ -38,6 +40,9 @@ function isTerminal(round: RoomResponse["round"]): boolean {
 }
 
 export function TableClient({ code }: { code: string }) {
+  const { locale, messages, t, formatNumber, translateError } = useI18n();
+  const copy = messages.table;
+  const gate = messages.gate;
   const [data, setData] = useState<RoomResponse | null>(null);
   const [viewPhase, setViewPhase] = useState<ViewPhase>("loading");
   const [error, setError] = useState("");
@@ -50,6 +55,14 @@ export function TableClient({ code }: { code: string }) {
   const [joinName, setJoinName] = useState("");
   const [joinBusy, setJoinBusy] = useState(false);
   const [joinError, setJoinError] = useState("");
+
+  function errorText(caught: unknown, fallback: string): string {
+    const code = caught instanceof ApiError ? caught.code : "ERROR";
+    return translateError(
+      code,
+      caught instanceof Error ? caught.message : fallback,
+    );
+  }
 
   const applyData = useCallback((payload: RoomResponse) => {
     setData((previous) => {
@@ -91,10 +104,15 @@ export function TableClient({ code }: { code: string }) {
         } else if (errorCode === "NOT_IN_ROOM" || errorCode === "NO_SESSION") {
           setViewPhase("join");
         } else if (errorCode !== "CONFLICT") {
-          setError(payload?.error?.message ?? "The table is being shy. Retrying…");
+          setError(
+            translateError(
+              errorCode ?? "ERROR",
+              payload?.error?.message ?? copy.retryError,
+            ),
+          );
         }
       } catch {
-        if (!cancelled) setError("Connection hiccup — still trying to reach the table.");
+        if (!cancelled) setError(copy.connectionError);
       }
     }
 
@@ -107,7 +125,7 @@ export function TableClient({ code }: { code: string }) {
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, [code, applyData]);
+  }, [code, applyData, copy.connectionError, copy.retryError, translateError]);
 
   useEffect(() => {
     if (!error) return;
@@ -148,7 +166,7 @@ export function TableClient({ code }: { code: string }) {
       });
       applyData(response);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "That action did not land.");
+      setError(errorText(caught, copy.actionError));
       if (caught instanceof ApiError && caught.code === "NOT_IN_ROOM") {
         setViewPhase("join");
       }
@@ -164,7 +182,7 @@ export function TableClient({ code }: { code: string }) {
       const response = await postJson<RoomResponse>(`/api/rooms/${code}/games`, { game });
       applyData(response);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Could not start that game.");
+      setError(errorText(caught, copy.startGameError));
     } finally {
       setBusyGame(null);
     }
@@ -178,20 +196,20 @@ export function TableClient({ code }: { code: string }) {
       await refreshRoom();
       setWalletRefresh((value) => value + 1);
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Top-up failed.");
+      setError(errorText(caught, copy.topupError));
     } finally {
       setTopUpBusy(false);
     }
   }
 
   async function copyInvite() {
-    const link = `${origin || window.location.origin}/table/${code}`;
+    const link = `${origin || window.location.origin}/${locale}/table/${code}`;
     try {
       await navigator.clipboard.writeText(link);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      setError("Could not copy automatically — long-press the link to copy it.");
+      setError(copy.copyError);
     }
   }
 
@@ -199,7 +217,7 @@ export function TableClient({ code }: { code: string }) {
     event.preventDefault();
     const clean = joinName.trim();
     if (clean.length < 2) {
-      setJoinError("Pick a name with at least two characters.");
+      setJoinError(gate.nameError);
       return;
     }
     setJoinBusy(true);
@@ -213,7 +231,7 @@ export function TableClient({ code }: { code: string }) {
       applyData(response);
       setViewPhase("ready");
     } catch (caught) {
-      setJoinError(caught instanceof Error ? caught.message : "Could not join this room.");
+      setJoinError(errorText(caught, gate.genericError));
     } finally {
       setJoinBusy(false);
     }
@@ -225,10 +243,10 @@ export function TableClient({ code }: { code: string }) {
   if (viewPhase === "loading" && !data) {
     return (
       <div className="app-shell">
-        <HeaderBrand />
+        <HeaderBrand code={code} />
         <div className="loading-screen">
           <div className="spinner" />
-          <p>Warming up the table…</p>
+          <p>{messages.common.loadingTable}</p>
         </div>
       </div>
     );
@@ -237,20 +255,17 @@ export function TableClient({ code }: { code: string }) {
   if (viewPhase === "missing") {
     return (
       <div className="app-shell">
-        <HeaderBrand />
+        <HeaderBrand code={code} />
         <div className="gate-page">
           <div className="panel gate-card">
             <span className="game-emoji" aria-hidden="true">
               🫥
             </span>
-            <h1 style={{ marginTop: 12 }}>That room has vanished</h1>
-            <p>
-              The code <strong>{code}</strong> does not match an open room. Check
-              the link with whoever invited you, or start a fresh party.
-            </p>
+            <h1 style={{ marginTop: 12 }}>{gate.missingTitle}</h1>
+            <p>{t(gate.missingBody, { code })}</p>
             <div className="next-actions">
-              <Link href="/" className="btn btn-primary">
-                Back to the party
+              <Link href={`/${locale}`} className="btn btn-primary">
+                {messages.common.backToParty}
               </Link>
             </div>
           </div>
@@ -262,26 +277,23 @@ export function TableClient({ code }: { code: string }) {
   if (viewPhase === "join" && !data) {
     return (
       <div className="app-shell">
-        <HeaderBrand />
+        <HeaderBrand code={code} />
         <div className="gate-page">
           <div className="panel gate-card">
-            <span className="pill pill-grape">Room {code}</span>
-            <h1 style={{ marginTop: 12 }}>You&apos;re invited!</h1>
-            <p>
-              Pick a party name and jump straight in. No signup, no email, no
-              real money — just Preskoins.
-            </p>
+            <span className="pill pill-grape">{t(gate.roomPill, { code })}</span>
+            <h1 style={{ marginTop: 12 }}>{gate.invitedTitle}</h1>
+            <p>{gate.invitedBody}</p>
             <form onSubmit={joinRoom}>
               <div>
                 <label className="field-label" htmlFor="join-name">
-                  Your party name
+                  {gate.nameLabel}
                 </label>
                 <input
                   id="join-name"
                   className="text-input"
                   value={joinName}
                   onChange={(event) => setJoinName(event.target.value)}
-                  placeholder="e.g. Lucky Lucy"
+                  placeholder={gate.namePlaceholder}
                   maxLength={18}
                   autoComplete="nickname"
                 />
@@ -291,7 +303,7 @@ export function TableClient({ code }: { code: string }) {
                 type="submit"
                 disabled={joinBusy}
               >
-                {joinBusy ? "Squeezing in…" : "Join the room 🎉"}
+                {joinBusy ? gate.joining : gate.join}
               </Button>
               {joinError ? (
                 <p className="form-error" role="alert">
@@ -299,10 +311,7 @@ export function TableClient({ code }: { code: string }) {
                 </p>
               ) : null}
             </form>
-            <p className="form-hint">
-              Everyone starts with 1,000 Preskoins. Preskoins have zero cash
-              value.
-            </p>
+            <p className="form-hint">{gate.hint}</p>
           </div>
         </div>
       </div>
@@ -315,13 +324,13 @@ export function TableClient({ code }: { code: string }) {
   const isParty = room.mode === "PARTY";
   const host = room.members.find((member) => member.isHost);
   const terminal = isTerminal(round);
-  const shareUrl = `${origin || "…"}/table/${code}`;
+  const shareUrl = `${origin || "…"}/${locale}/table/${code}`;
   const soloShowPicker = !isParty && Boolean(round) && (terminal || round?.game === "slots");
 
   return (
     <div className="app-shell table-page">
       <header className="table-header">
-        <Link href="/" className="brand" aria-label="PreskOki home">
+        <Link href={`/${locale}`} className="brand" aria-label={messages.common.homeAria}>
           <span className="brand-mark">P</span>
           <span className="brand-word">
             Presk<span>Oki</span>
@@ -329,17 +338,18 @@ export function TableClient({ code }: { code: string }) {
         </Link>
 
         <div className="table-header-right">
+          <LocaleSwitcher path={`/table/${code}`} />
           {isParty ? (
             <button
               type="button"
               className="room-code-chip"
               onClick={copyInvite}
-              title="Copy invite link"
+              title={copy.copyInviteTitle}
             >
-              <small>Room</small> {code} {copied ? "✓" : "⧉"}
+              <small>{messages.common.room}</small> {code} {copied ? "✓" : "⧉"}
             </button>
           ) : (
-            <span className="pill pill-grape">Solo arcade</span>
+            <span className="pill pill-grape">{messages.common.soloArcade}</span>
           )}
 
           <Dialog>
@@ -347,18 +357,16 @@ export function TableClient({ code }: { code: string }) {
               <span className="coin" aria-hidden="true">
                 🪙
               </span>
-              {me.chips.toLocaleString("en-US")}
+              {formatNumber(me.chips)}
             </DialogTrigger>
             <DialogBackdrop className="dialog-backdrop" />
             <DialogContent className="dialog-panel">
               <div className="dialog-head">
                 <div>
-                  <DialogTitle>Your Preskoins</DialogTitle>
-                  <DialogDescription>
-                    Every spin, bet and free top-up lands here.
-                  </DialogDescription>
+                  <DialogTitle>{copy.wallet.title}</DialogTitle>
+                  <DialogDescription>{copy.wallet.description}</DialogDescription>
                 </div>
-                <DialogClose className="dialog-x" aria-label="Close">
+                <DialogClose className="dialog-x" aria-label={messages.common.close}>
                   ×
                 </DialogClose>
               </div>
@@ -379,15 +387,19 @@ export function TableClient({ code }: { code: string }) {
             transition={springPop}
           >
             <p>
-              Running low? You have {me.chips} Preskoins. Grab {TOP_UP_AMOUNT} free
-              ones — no strings, no purchases.
+              {t(copy.topup.message, {
+                chips: formatNumber(me.chips),
+                amount: formatNumber(TOP_UP_AMOUNT),
+              })}
             </p>
             <Button
               className="btn btn-primary btn-sm"
               onClick={topUp}
               disabled={topUpBusy}
             >
-              {topUpBusy ? "Topping up…" : `Free +${TOP_UP_AMOUNT} 🪙`}
+              {topUpBusy
+                ? copy.topup.busy
+                : t(copy.topup.button, { amount: formatNumber(TOP_UP_AMOUNT) })}
             </Button>
           </m.div>
         ) : null}
@@ -412,7 +424,7 @@ export function TableClient({ code }: { code: string }) {
             onCopy={copyInvite}
             copied={copied}
             shareUrl={shareUrl}
-            hostName={host?.name ?? "the host"}
+            hostName={host?.name ?? messages.common.host}
           />
         ) : (
           <>
@@ -468,13 +480,17 @@ export function TableClient({ code }: { code: string }) {
                   onPick={startGame}
                   busyGame={busyGame}
                   disabled={busy}
-                  title="Pick the next game"
-                  subtitle="New round, fresh bets, same pile of Preskoins. What are we playing?"
+                  title={copy.next.pickTitle}
+                  subtitle={copy.next.pickSubtitle}
                 />
               ) : (
                 <div className="panel result-panel">
-                  <h2>Nice round!</h2>
-                  <p>Waiting for {host?.name ?? "the host"} to pick the next game.</p>
+                  <h2>{copy.next.niceRound}</h2>
+                  <p>
+                    {t(copy.next.waitingHost, {
+                      name: host?.name ?? messages.common.host,
+                    })}
+                  </p>
                 </div>
               )
             ) : null}
@@ -485,11 +501,15 @@ export function TableClient({ code }: { code: string }) {
                 onPick={startGame}
                 busyGame={busyGame}
                 disabled={busy}
-                title={round.state.game === "slots" ? "Switch it up" : "Again? Go on then."}
+                title={
+                  round.state.game === "slots"
+                    ? copy.next.soloSwitchTitle
+                    : copy.next.soloAgainTitle
+                }
                 subtitle={
                   round.state.game === "slots"
-                    ? "Pick another solo game whenever you like — no stake is left hanging."
-                    : "Pick your next solo round. Your Preskoins carry straight over."
+                    ? copy.next.soloSwitchSubtitle
+                    : copy.next.soloAgainSubtitle
                 }
               />
             ) : null}
@@ -518,15 +538,20 @@ export function TableClient({ code }: { code: string }) {
   );
 }
 
-function HeaderBrand() {
+function HeaderBrand({ code }: { code: string }) {
+  const { locale, messages } = useI18n();
+
   return (
     <header className="table-header">
-      <Link href="/" className="brand" aria-label="PreskOki home">
+      <Link href={`/${locale}`} className="brand" aria-label={messages.common.homeAria}>
         <span className="brand-mark">P</span>
         <span className="brand-word">
           Presk<span>Oki</span>
         </span>
       </Link>
+      <div className="table-header-right">
+        <LocaleSwitcher path={`/table/${code}`} />
+      </div>
     </header>
   );
 }
@@ -551,18 +576,23 @@ function PartyLobby({
   hostName: string;
 }) {
   const { room } = data;
+  const { messages, plural, formatNumber } = useI18n();
+  const copy = messages.lobby;
 
   return (
     <div className="lobby-grid">
       <section className="panel invite-card">
-        <span className="pill pill-sun">Party room</span>
-        <h1>Bring the crew</h1>
-        <p>Share the code or link. Friends join in one tap — no signup.</p>
-        <div className="room-code-big" aria-label={`Room code ${room.code}`}>
+        <span className="pill pill-sun">{copy.pill}</span>
+        <h1>{copy.title}</h1>
+        <p>{copy.subtitle}</p>
+        <div
+          className="room-code-big"
+          aria-label={messages.lobby.roomCodeAria.replace("{code}", room.code)}
+        >
           {room.code}
         </div>
         <label className="field-label" htmlFor="share-link" style={{ color: "rgba(255,255,255,0.8)" }}>
-          Invite link
+          {copy.inviteLabel}
         </label>
         <input
           id="share-link"
@@ -573,9 +603,9 @@ function PartyLobby({
         />
         <div className="invite-actions" style={{ marginTop: 12 }}>
           <Button className="btn btn-secondary btn-sm" onClick={onCopy}>
-            {copied ? "Link copied! ✓" : "Copy invite link 🔗"}
+            {copied ? copy.copied : copy.copy}
           </Button>
-          <span className="pill">{room.members.length} in the room</span>
+          <span className="pill">{plural(room.members.length, copy.inRoom)}</span>
         </div>
 
         <div className="member-list">
@@ -587,12 +617,14 @@ function PartyLobby({
               <span className="member-name">
                 {member.name}
                 {member.id === data.me.id ? (
-                  <span className="member-you"> (you)</span>
+                  <span className="member-you">{messages.common.youSuffix}</span>
                 ) : null}
-                {member.isHost ? <span className="host-badge">Host</span> : null}
+                {member.isHost ? (
+                  <span className="host-badge">{messages.common.host}</span>
+                ) : null}
               </span>
               <span className="member-chips">
-                {member.chips.toLocaleString("en-US")} 🪙
+                {formatNumber(member.chips)} 🪙
               </span>
             </div>
           ))}
@@ -604,19 +636,14 @@ function PartyLobby({
           games={partyGames}
           onPick={onStartGame}
           busyGame={busyGame}
-          title="You're hosting — pick a game"
-          subtitle="Everyone gets a moment to bet, then the round resolves. You can switch games after every round."
+          title={copy.hostPickerTitle}
+          subtitle={copy.hostPickerSubtitle}
         />
       ) : (
         <section className="panel game-picker">
-          <h2>Waiting for {hostName}…</h2>
-          <p>
-            The host is picking the first game. Stretch your thumbs, check your
-            stack, talk some light trash.
-          </p>
-          <div className="lobby-waiting">
-            You&apos;ll see the table pop up here the second they choose.
-          </div>
+          <h2>{copy.waitingTitle.replace("{name}", hostName)}</h2>
+          <p>{copy.waitingBody}</p>
+          <div className="lobby-waiting">{copy.waitingHint}</div>
         </section>
       )}
     </div>

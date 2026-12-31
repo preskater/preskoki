@@ -57,13 +57,13 @@ function toStateJson(state: AnyGameState): RoundStateJson {
 function payoutNote(game: GameId): string {
   switch (game) {
     case "roulette":
-      return "Red or Black payout";
+      return "ledger.roulettePayout";
     case "blackjack":
-      return "Blackjack payout";
+      return "ledger.blackjackPayout";
     case "majority":
-      return "Majority Rules payout";
+      return "ledger.majorityPayout";
     case "slots":
-      return "Lucky Reels win";
+      return "ledger.slotsWin";
   }
 }
 
@@ -332,14 +332,14 @@ export async function performRoundAction(input: {
             action.option ?? "",
             action.amount ?? 0,
           );
-          await debitPlayer(tx, playerId, action.amount ?? 0, "bet", round.id, "Red or Black bet");
+          await debitPlayer(tx, playerId, action.amount ?? 0, "bet", round.id, "ledger.rouletteBet");
         } else if (next.game === "blackjack") {
           next = placeBlackjackBet(
             next as BlackjackState,
             { id: player.id, name: player.name },
             action.amount ?? 0,
           );
-          await debitPlayer(tx, playerId, action.amount ?? 0, "bet", round.id, "Blackjack bet");
+          await debitPlayer(tx, playerId, action.amount ?? 0, "bet", round.id, "ledger.blackjackBet");
         } else if (next.game === "majority") {
           next = placeMajorityBet(
             next as MajorityState,
@@ -347,7 +347,7 @@ export async function performRoundAction(input: {
             action.side ?? "",
             action.amount ?? 0,
           );
-          await debitPlayer(tx, playerId, action.amount ?? 0, "bet", round.id, "Majority Rules bet");
+          await debitPlayer(tx, playerId, action.amount ?? 0, "bet", round.id, "ledger.majorityBet");
         } else {
           throw new GameError("BAD_ACTION", "That game does not take bets.");
         }
@@ -363,14 +363,14 @@ export async function performRoundAction(input: {
           }
           const amount = action.amount ?? 0;
           const spun = spinSlots(next, playerId, amount, now, secureRng);
-          await debitPlayer(tx, playerId, amount, "slot_bet", round.id, "Lucky Reels spin");
+          await debitPlayer(tx, playerId, amount, "slot_bet", round.id, "ledger.slotsBet");
           await creditPlayer(
             tx,
             playerId,
             spun.lastSpin?.payout ?? 0,
             "slot_win",
             round.id,
-            "Lucky Reels win",
+            "ledger.slotsWin",
           );
           next = spun;
         } else {
@@ -406,7 +406,7 @@ export async function performRoundAction(input: {
         }
         next = actBlackjack(next, playerId, action.type, now);
         if (extraBet > 0) {
-          await debitPlayer(tx, playerId, extraBet, "double", round.id, "Blackjack double");
+          await debitPlayer(tx, playerId, extraBet, "double", round.id, "ledger.blackjackDouble");
         }
       } else {
         throw new GameError("BAD_ACTION", "Unknown table action.");

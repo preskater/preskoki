@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import * as m from "motion/react-m";
 import { Button } from "@ui-sdk/react/button";
-import { postJson } from "@/lib/client";
+import { ApiError, postJson } from "@/lib/client";
 import { TOP_UP_AMOUNT, TOP_UP_THRESHOLD } from "@/lib/games/types";
 import { springGentle } from "@/lib/motion-tokens";
+import { useI18n } from "@/components/i18n/MessagesProvider";
 
 interface LedgerRow {
   id: number;
@@ -27,6 +28,8 @@ export function WalletPanel({
   refreshKey: number;
   onChanged: () => Promise<void> | void;
 }) {
+  const { messages, t, formatNumber, formatDateTime, translateError } = useI18n();
+  const copy = messages.wallet;
   const [payload, setPayload] = useState<MePayload | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -37,7 +40,7 @@ export function WalletPanel({
       const data = (await response.json()) as MePayload;
       setPayload(data);
     } catch {
-      setError("Could not load your wallet.");
+      setError(messages.common.genericError);
     }
   }
 
@@ -49,12 +52,12 @@ export function WalletPanel({
         if (alive) setPayload(data);
       })
       .catch(() => {
-        if (alive) setError("Could not load your wallet.");
+        if (alive) setError(messages.common.genericError);
       });
     return () => {
       alive = false;
     };
-  }, [refreshKey]);
+  }, [refreshKey, messages.common.genericError]);
 
   async function topUp() {
     setBusy(true);
@@ -64,7 +67,13 @@ export function WalletPanel({
       await load();
       await onChanged();
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Top-up failed.");
+      const code = caught instanceof ApiError ? caught.code : "ERROR";
+      setError(
+        translateError(
+          code,
+          caught instanceof Error ? caught.message : messages.table.topupError,
+        ),
+      );
     } finally {
       setBusy(false);
     }
@@ -72,60 +81,61 @@ export function WalletPanel({
 
   const chips = payload?.me?.chips ?? 0;
   const ledger = payload?.ledger ?? [];
+  const ledgerCopy = messages.ledger as Record<string, string>;
 
   return (
     <div>
       <div className="wallet-balance">
         <div>
-          <div className="eyebrow">Your stack</div>
-          <strong>{chips.toLocaleString("en-US")} 🪙</strong>
+          <div className="eyebrow">{copy.stack}</div>
+          <strong>
+            {formatNumber(chips)} <span aria-hidden="true">🪙</span>
+          </strong>
         </div>
         {chips < TOP_UP_THRESHOLD ? (
           <Button className="btn btn-primary btn-sm" onClick={topUp} disabled={busy}>
-            {busy ? "Topping up…" : `Free +${TOP_UP_AMOUNT}`}
+            {busy
+              ? copy.toppingUp
+              : t(copy.freeTopup, { amount: formatNumber(TOP_UP_AMOUNT) })}
           </Button>
         ) : (
-          <span className="pill">Feeling flush</span>
+          <span className="pill">{copy.feelingFlush}</span>
         )}
       </div>
       {error ? <p className="form-error">{error}</p> : null}
-      <p className="form-hint">
-        Preskoins are pretend. No buying, no cashing out, no sad bank manager.
-      </p>
+      <p className="form-hint">{copy.hint}</p>
       <div className="ledger-list">
         {ledger.length === 0 ? (
-          <p className="poll-note">Your Preskoin history will show up here.</p>
+          <p className="poll-note">{copy.empty}</p>
         ) : (
-          ledger.map((entry, index) => (
-            <m.div
-              className="ledger-row"
-              key={entry.id}
-              initial={{ opacity: 0, x: -8 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{
-                ...springGentle,
-                delay: Math.min(index * 0.035, 0.2),
-              }}
-            >
-              <span className="ledger-note">
-                {entry.note ?? entry.kind}
-                <small>
-                  {new Date(entry.createdAt).toLocaleString("en-US", {
-                    month: "short",
-                    day: "numeric",
-                    hour: "numeric",
-                    minute: "2-digit",
-                  })}
-                </small>
-              </span>
-              <span
-                className={`ledger-amount${entry.amount >= 0 ? " pos" : " neg"}`}
+          ledger.map((entry, index) => {
+            const note = entry.note
+              ? ledgerCopy[entry.note] ?? entry.note
+              : ledgerCopy[entry.kind] ?? entry.kind;
+            return (
+              <m.div
+                className="ledger-row"
+                key={entry.id}
+                initial={{ opacity: 0, x: -8 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{
+                  ...springGentle,
+                  delay: Math.min(index * 0.035, 0.2),
+                }}
               >
-                {entry.amount >= 0 ? "+" : ""}
-                {entry.amount.toLocaleString("en-US")}
-              </span>
-            </m.div>
-          ))
+                <span className="ledger-note">
+                  {note}
+                  <small>{formatDateTime(entry.createdAt)}</small>
+                </span>
+                <span
+                  className={`ledger-amount${entry.amount >= 0 ? " pos" : " neg"}`}
+                >
+                  {entry.amount >= 0 ? "+" : ""}
+                  {formatNumber(entry.amount)}
+                </span>
+              </m.div>
+            );
+          })
         )}
       </div>
     </div>

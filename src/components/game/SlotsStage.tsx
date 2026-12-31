@@ -7,6 +7,7 @@ import { SLOT_INFO, SLOT_SYMBOLS } from "@/lib/games/slots";
 import { Button } from "@ui-sdk/react/button";
 import { springBouncy, springPop } from "@/lib/motion-tokens";
 import { ChipPicker } from "@/components/game/ChipPicker";
+import { useI18n } from "@/components/i18n/MessagesProvider";
 import type { StageBaseProps } from "@/components/game/shared";
 
 export function SlotsStage({
@@ -15,6 +16,8 @@ export function SlotsStage({
   act,
   busy,
 }: StageBaseProps & { state: SlotsView }) {
+  const { messages, t, plural, formatNumber } = useI18n();
+  const copy = messages.slots;
   const [chip, setChip] = useState(20);
   const spin = state.lastSpin;
   const reels = spin?.reels ?? ["cherry", "bell", "seven"];
@@ -29,21 +32,22 @@ export function SlotsStage({
             <span className="emoji" aria-hidden="true">
               🍒
             </span>
-            Lucky Reels
+            {messages.games.slots.name}
           </h2>
-          <p className="stage-sub">
-            Three reels, one button, absolutely no patience required. Solo quick
-            spin.
-          </p>
+          <p className="stage-sub">{copy.subtitle}</p>
         </div>
-        <span className="pill pill-sun">{state.spins} spin{state.spins === 1 ? "" : "s"}</span>
+        <span className="pill pill-sun">{plural(state.spins, copy.spins)}</span>
       </div>
 
       <div className="slots-layout">
         <div className="slots-machine">
           <div className="machine-top">
-            <span>Lucky Reels 3000</span>
-            <span>{spin ? `Last bet ${spin.bet}` : "Ready when you are"}</span>
+            <span>{copy.machine}</span>
+            <span>
+              {spin
+                ? t(copy.lastBet, { amount: formatNumber(spin.bet) })
+                : copy.ready}
+            </span>
           </div>
           <div className="reels" key={`reels-${spin?.at ?? "idle"}`}>
             {reels.map((symbol, index) => (
@@ -89,12 +93,15 @@ export function SlotsStage({
             transition={springPop}
           >
             {busy
-              ? "Reels are doing their thing…"
+              ? copy.busy
               : spin
                 ? win
-                  ? `${spin.multiplier}× multiplier — +${spin.payout} Preskoins!`
-                  : "No match this spin — the reels are feeling shy."
-                : "Pick a chip size and give it a spin."}
+                  ? t(copy.win, {
+                      multiplier: spin.multiplier,
+                      payout: formatNumber(spin.payout),
+                    })
+                  : copy.lose
+                : copy.idle}
           </m.div>
         </div>
 
@@ -105,23 +112,23 @@ export function SlotsStage({
               onChange={setChip}
               balance={me.chips}
               disabled={busy}
-              label="Spin cost"
+              label={copy.spinCost}
             />
             <Button
               className="btn btn-primary btn-lg btn-block"
               onClick={() => act({ type: "spin", amount: chip })}
               disabled={!canSpin}
             >
-              {busy ? "Spinning…" : `Spin for ${chip} Preskoins 🎰`}
+              {busy ? copy.spinning : t(copy.spin, { amount: formatNumber(chip) })}
             </Button>
             <p className="form-hint" style={{ marginTop: 10 }}>
-              Two cherries pay 2×. Match all three for the big multipliers.
+              {copy.hint}
             </p>
           </div>
 
           <div className="paytable" style={{ marginTop: 14 }}>
             <div className="eyebrow" style={{ marginBottom: 2 }}>
-              Paytable
+              {copy.paytable}
             </div>
             {SLOT_SYMBOLS.slice()
               .reverse()
@@ -129,13 +136,13 @@ export function SlotsStage({
                 <div className="paytable-row" key={symbol}>
                   <span>
                     {SLOT_INFO[symbol].emoji} {SLOT_INFO[symbol].emoji}{" "}
-                    {SLOT_INFO[symbol].emoji} {SLOT_INFO[symbol].label}s
+                    {SLOT_INFO[symbol].emoji} {copy.symbols[symbol]}
                   </span>
                   <span className="mult">{SLOT_INFO[symbol].threeKind}×</span>
                 </div>
               ))}
             <div className="paytable-row">
-              <span>🍒 any two cherries</span>
+              <span>{copy.anyTwo}</span>
               <span className="mult">2×</span>
             </div>
           </div>
