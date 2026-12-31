@@ -109,9 +109,9 @@ export function WalletPanel({
           <p className="poll-note">{copy.empty}</p>
         ) : (
           ledger.map((entry, index) => {
-            const note = entry.note
-              ? ledgerCopy[entry.note] ?? entry.note
-              : ledgerCopy[entry.kind] ?? entry.kind;
+            const raw = entry.note ?? entry.kind;
+            const key = raw.startsWith("ledger.") ? raw.slice("ledger.".length) : raw;
+            const note = ledgerCopy[key] ?? raw;
             return (
               <m.div
                 className="ledger-row"

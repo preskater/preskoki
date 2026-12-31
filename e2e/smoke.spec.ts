@@ -64,6 +64,10 @@ test("french locale and language switching preserve the room", async ({ browser 
   const code = page.url().split("/").pop();
   await expect(page.getByRole("heading", { name: "Ramène la troupe" })).toBeVisible();
 
+  await page.locator(".balance-btn").click();
+  await expect(page.locator(".ledger-row").first()).toContainText("Pile de bienvenue");
+  await page.locator(".dialog-x").click();
+
   await page.getByRole("link", { name: "Passer en anglais" }).click();
   await page.waitForURL(new RegExp(`/en/table/${code}$`));
   await expect(page.getByRole("heading", { name: "Bring the crew" })).toBeVisible();
