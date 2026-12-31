@@ -1,0 +1,250 @@
+{
+  "skills": {
+    "better-auth-best-practices": {
+      "commit": "20c9e88a5c007461a703f1c213572b073196113e",
+      "computedHash": "2773c3687f2cf96d659049ebf2d8c86058a33541b09360712df0dc6b1404c403",
+      "skillPath": "better-auth/best-practices/SKILL.md",
+      "source": "better-auth/skills",
+      "sourceType": "github"
+    },
+    "better-auth-security-best-practices": {
+      "commit": "20c9e88a5c007461a703f1c213572b073196113e",
+      "computedHash": "36e9710eaa13c61c00bec00a4902fdc6ed829e6de13127238ae57494e93c1d9d",
+      "skillPath": "security/SKILL.md",
+      "source": "better-auth/skills",
+      "sourceType": "github"
+    },
+    "create-auth": {
+      "commit": "20c9e88a5c007461a703f1c213572b073196113e",
+      "computedHash": "6f68253a5ab812aa8c9b70c57609aca763093a594e3b07163142e0fa7d64904a",
+      "skillPath": "better-auth/create-auth/SKILL.md",
+      "source": "better-auth/skills",
+      "sourceType": "github"
+    },
+    "docker-agent-config": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "19abb44f95549b10093ae2427af645882b4d44ff200e2c2f027e8f9bfb954574",
+      "skillPath": "skills/docker-agent-config/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-agent-deploy": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "46ac68576d29f96b569f1b8725174296d2c906d16ce410b6fa1b2d7396e1ac65",
+      "skillPath": "skills/docker-agent-deploy/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-agent-run": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "f05f6c8b02a4ee4915e15c5eb2b4e28063bc1a45b9b42409c89c5efa90afedcf",
+      "skillPath": "skills/docker-agent-run/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-build-strategies": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "0b6b2ea39f0899c4f45aaf79f2e37c33fd54ae57d0529f2b0c1a7bf0ae799ccb",
+      "skillPath": "skills/docker-build-strategies/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-compose-patterns": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "9cf1a77802ad89ca8f63c644663dd9fd14746ddec24d3c95bd289649dda2bf96",
+      "skillPath": "skills/docker-compose-patterns/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-destructive-guardrails": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "a13b6f5eac525d03beb9c7bb407f4193f2c3b13db8e4e45b7c0f088e576fb42b",
+      "skillPath": "skills/docker-destructive-guardrails/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-docs": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "5d42c91f5e5f617be98713ffde65efd68c3a14bf1f39166c8d8e5369d1d3d80a",
+      "skillPath": "skills/docker-docs/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-project-foundations": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "f4df8613520ba071fcbff60b7ca5e829d2d9d26424125738e1611a6425c85f53",
+      "skillPath": "skills/docker-project-foundations/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-sandboxes-kits": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "d0985a1370ea8fc9aee5a992cd9830579912a9aa666a2dcbbc0e3abc859fa33b",
+      "skillPath": "skills/docker-sandboxes-kits/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-sandboxes-lifecycle": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "246743e5c40478876dd6a6203d619f5244d81555e4ff54ce7be3b5d97daa10d3",
+      "skillPath": "skills/docker-sandboxes-lifecycle/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "docker-sandboxes-network-credentials": {
+      "commit": "80c327c9d2303393b0604aa04a61bfe84bb0e739",
+      "computedHash": "bc156eb85b981f4dfd39eac5ff2bed42f5916e20423808502ccda3463def41ad",
+      "skillPath": "skills/docker-sandboxes-network-credentials/SKILL.md",
+      "source": "docker/skills",
+      "sourceType": "github"
+    },
+    "next-bundle-optimizer": {
+      "commit": "4ef5a9b7e0b38653544b71773d7396463c4b202b",
+      "computedHash": "2533bd0b0834f4e7ea1c31999d82c19b6ed6fb5ae50eead35e0348b55555e7a8",
+      "skillPath": "skills/next-bundle-optimizer/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-cache-components-adoption": {
+      "commit": "4ef5a9b7e0b38653544b71773d7396463c4b202b",
+      "computedHash": "faf158a901777faa978d0999ee785a6579ee22eea2f43447962d0b53ff183b14",
+      "skillPath": "skills/next-cache-components-adoption/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-cache-components-optimizer": {
+      "commit": "4ef5a9b7e0b38653544b71773d7396463c4b202b",
+      "computedHash": "fb37bb1709345039ee9e172ad97df5e80d49c6066f57ba00fb80e660fac3a85f",
+      "skillPath": "skills/next-cache-components-optimizer/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-dev-loop": {
+      "commit": "4ef5a9b7e0b38653544b71773d7396463c4b202b",
+      "computedHash": "6a6adc024e1ce774c17c01dfdf59a3495c52a30d46e8ce0e7d9a3e24ec1108bd",
+      "skillPath": "skills/next-dev-loop/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-partial-prefetching-adoption": {
+      "commit": "4ef5a9b7e0b38653544b71773d7396463c4b202b",
+      "computedHash": "1a94ef23cbb2966e1745b57a9034f6d8efb22ff01f111ca096ad023b26b862e3",
+      "skillPath": "skills/next-partial-prefetching-adoption/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-partial-prefetching-optimizer": {
+      "commit": "4ef5a9b7e0b38653544b71773d7396463c4b202b",
+      "computedHash": "c4d4d98b669a36694762293387d9a14a4242daa025453a21d766311e5eda759e",
+      "skillPath": "skills/next-partial-prefetching-optimizer/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "next-performance": {
+      "commit": "4ef5a9b7e0b38653544b71773d7396463c4b202b",
+      "computedHash": "a55d186d52c23ec13b567690f537e70486d13a388d9aab8c63384dae226289eb",
+      "skillPath": "skills/next-performance/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "prisma-cli": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "410b5b91579a3a5c7588089c2ab6b0d92b85afe925cf0f3dff21ff527d815adf",
+      "skillPath": "prisma-cli/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-client-api": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "74f1588304b61af83b53ab51f6cf3b53b1661fdbdc5f38e7e2c6d0fc354c6e61",
+      "skillPath": "prisma-client-api/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-compute": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "a048894ce722ae6fb2f784f23956a6d1a0fec878eac548cca97516c263bc5273",
+      "skillPath": "prisma-compute/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-database-setup": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "79848d903a92d69c3ee173fe26e565381b7b8a2ca66f82da156093e981087ce5",
+      "skillPath": "prisma-database-setup/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-driver-adapter-implementation": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "6786760df68cf983505e8ea085c2ffa5253a0aa70c7b9ed72031d5f106d7d44f",
+      "skillPath": "prisma-driver-adapter-implementation/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-mongodb-upgrade": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "492c3077f379defd01b29bfb3d384b189c3e56d4ff9cdb252e926f1b09d25b32",
+      "skillPath": "prisma-mongodb-upgrade/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-orm-setup": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "af1d4546bd35b08378a01fe44a07f00680168c625fd2200336a8195101dfc46c",
+      "skillPath": "prisma-orm-setup/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-postgres": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "bc15ea262db09a5372b2308d08d553d1437398b8eaf282d6c811db9b22524d85",
+      "skillPath": "prisma-postgres/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-postgres-setup": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "0428b61afbc67af7563b312ab69cdd171c665557bbdc6fc0cbd154be4ed078d5",
+      "skillPath": "prisma-postgres-setup/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-postgres-upgrade": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "bfe9cb9f1eb53df56d5c7ad758ad080054979de865cb26adc3a6564c9d2a1d2f",
+      "skillPath": "prisma-postgres-upgrade/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "prisma-upgrade-v7": {
+      "commit": "f55a9ed43bdd62cb51b6037c61618c8885151404",
+      "computedHash": "b712a82a7d3292c7666a4cbc595d8a24bc8fa7e2073e9bfd56cdbec184faaa47",
+      "skillPath": "prisma-upgrade-v7/SKILL.md",
+      "source": "prisma/skills",
+      "sourceType": "github"
+    },
+    "storm-concurrency": {
+      "commit": "4ef5a9b7e0b38653544b71773d7396463c4b202b",
+      "computedHash": "a7779f4116680eb495ba7b1b7b6169775dbc5eea3f8d912124dda28c6bb6aab5",
+      "skillPath": ".agents/skills/storm-concurrency/SKILL.md",
+      "source": "vercel/next.js",
+      "sourceType": "github"
+    },
+    "ui-sdk": {
+      "commit": "15e4f4b19f7c0f1efaa51ce092f0d967758267c9",
+      "computedHash": "68067a014d29174e27b80de46e3525dae8c5c9930a33d70b1a6aa9b6ddd50abd",
+      "skillPath": "packages/core/skills/ui-sdk/SKILL.md",
+      "source": "vercel-labs/ui",
+      "sourceType": "github"
+    },
+    "vercel-cli": {
+      "commit": "1171826449869b98c484b5932583f70cace3f924",
+      "computedHash": "89bc7dc7aed726d90ce3f4001a263f533a549d3cbc365695880eec8ea5693524",
+      "skillPath": "skills/vercel-cli/SKILL.md",
+      "source": "vercel/vercel",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

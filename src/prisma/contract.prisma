@@ -1,0 +1,75 @@
+// use prisma-8
+
+capabilities {
+  +postgres17
+  +postgresDriver
+}
+
+model Player {
+  id           Int       @id @default(autoincrement())
+  userId       String    @unique
+  name         String
+  chips        Int       @default(1000)
+  lastBonusAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @onCreate(now()) @onUpdate(now())
+
+  memberships  RoomMember[]
+  ledger       LedgerEntry[]
+}
+
+model Room {
+  id             Int          @id @default(autoincrement())
+  code           String       @unique
+  mode           String
+  hostId         Int
+  currentRoundId Int?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @onCreate(now()) @onUpdate(now())
+
+  members        RoomMember[]
+  rounds         Round[]
+
+  @@index([hostId])
+}
+
+model RoomMember {
+  id        Int      @id @default(autoincrement())
+  roomId    Int
+  playerId  Int
+  joinedAt  DateTime @default(now())
+
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@unique([roomId, playerId])
+  @@index([playerId])
+}
+
+model Round {
+  id        Int      @id @default(autoincrement())
+  roomId    Int
+  game      String
+  state     Json(storage: jsonb)
+  version   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @onCreate(now()) @onUpdate(now())
+
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+
+  @@index([roomId])
+}
+
+model LedgerEntry {
+  id        Int      @id @default(autoincrement())
+  playerId  Int
+  amount    Int
+  kind      String
+  note      String?
+  roundId   Int?
+  createdAt DateTime @default(now())
+
+  player    Player   @relation(fields: [playerId], references: [id], onDelete: Cascade)
+
+  @@index([playerId, createdAt])
+}

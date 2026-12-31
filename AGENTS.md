@@ -1,0 +1,39 @@
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
+
+## ui-sdk
+
+Before using ui-sdk, follow the `ui-sdk` skill if it is installed, and read
+`node_modules/@ui-sdk/react/docs/llms.txt`. Import each component from its own
+entry (for example `@ui-sdk/react/button` and `@ui-sdk/react/dialog`) and keep
+PreskOki's own styles in `src/app/globals.css`.
+
+## PreskOki notes
+
+- The app data contract is `src/prisma/contract.prisma` (Prisma ORM 8). After
+  editing it, run `npm run contract:emit`, then `npm run db:update` locally or plan a
+  migration. Do not edit emitted `contract.json` / `contract.d.ts` by hand.
+- Game rules and RNG stay server-side in `src/lib/games`. The client only sends
+  intents (`src/lib/rooms.ts`), and all chip changes go through the ledger
+  helpers in `src/lib/players.ts`.
+- Guest identity is a Better Auth anonymous session; the display name and
+  wallet live in the `Player` table keyed by the Better Auth user id.
+- Party rooms currently sync by one-second polling. Do not assume a WebSocket is
+  present.
+- Never add a purchase or cash-out path for Preskoins: this is a play-money
+  product.
