@@ -101,15 +101,32 @@ After editing `src/prisma/contract.prisma`, run `npm run contract:emit` and eith
 
 ## Deploying to Vercel
 
-1. Push the repo to GitHub and import it into Vercel (framework preset:
-   **Next.js**, install: `npm install`, build: `npm run build`).
-2. Provision a managed PostgreSQL database from the Vercel Marketplace (Prisma
-   Postgres fits this repo's Prisma 8 setup) and add these environment variables
-   for Production and Preview:
-   - `DATABASE_URL` — use the pooled connection string if the provider offers one.
-   - `BETTER_AUTH_SECRET` — at least 32 random bytes.
-   - `BETTER_AUTH_URL` — the deployed URL, e.g. `https://preskoki.vercel.app`.
-3. Point the commands below at the production database once to set it up:
+Production is **https://preskoki.com**. Only pushes to `main` deploy to
+production — pushes to other branches and pull requests do not create preview
+deployments.
+
+- The `Deploy production` GitHub Actions workflow
+  (`.github/workflows/deploy-production.yml`) runs on `push` to `main` only.
+- It authenticates to Vercel with GitHub OIDC via
+  `vercel/authenticate-cli-action`; there is no long-lived Vercel token stored
+  in GitHub. The OIDC policy restricts tokens to this repository, the `main`
+  branch, push events and the `preskoki` project, with deploy permission only.
+- `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` are repository variables, not secrets.
+- `vercel.json` sets `git.deploymentEnabled` so that, if the project is ever
+  connected to native Vercel Git integration, only `main` branches are deployed
+  automatically.
+
+Infrastructure setup, if recreating the environment:
+
+1. Create the Vercel project with framework preset **Next.js**, install command
+   `npm install`, build command `npm run build`.
+2. Provision **Prisma Postgres** from the Vercel Marketplace and connect it to
+   the project. Its integration supplies `DATABASE_URL`, `DATABASE_URL_POOLED`
+   and related variables. The app runtime prefers the pooled URL.
+3. Set `BETTER_AUTH_SECRET` (32+ random bytes) and, for Production,
+   `BETTER_AUTH_URL=https://preskoki.com`. Preview deployments use
+   `VERCEL_URL` automatically.
+4. Point the migration commands at the production database once:
    ```bash
    DATABASE_URL="postgresql://…" npm run db:migrate
    DATABASE_URL="postgresql://…" npm run auth:migrate
@@ -117,7 +134,8 @@ After editing `src/prisma/contract.prisma`, run `npm run contract:emit` and eith
    The app tables are managed by the Prisma migration in
    `migrations/app/20261231T2259_init`; future contract changes should be planned
    as new migrations with `prisma migration plan`.
-4. Deploy with `vercel --prod` or from the Vercel dashboard.
+5. Attach `preskoki.com` as the production domain and redirect
+   `www.preskoki.com` to it with a 308.
 
 The Vercel MCP server is configured for OpenCode in `opencode.json`
 (`https://mcp.vercel.com`). Run `opencode mcp auth vercel` once to connect it.
