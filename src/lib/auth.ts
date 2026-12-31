@@ -1,6 +1,7 @@
 import { betterAuth } from "better-auth";
 import { anonymous } from "better-auth/plugins/anonymous";
 import { Pool } from "pg";
+import { runtimeDatabaseUrl } from "@/lib/database-url";
 
 const globalForAuth = globalThis as unknown as {
   preskokiAuthPool?: Pool;
@@ -9,7 +10,7 @@ const globalForAuth = globalThis as unknown as {
 const pool =
   globalForAuth.preskokiAuthPool ??
   new Pool({
-    connectionString: process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL,
+    connectionString: runtimeDatabaseUrl(),
     max: 5,
   });
 
