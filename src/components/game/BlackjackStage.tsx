@@ -3,10 +3,12 @@
 import { useState } from "react";
 import type { BlackjackView } from "@/lib/games";
 import { handTotal } from "@/lib/games/blackjack";
+import * as m from "motion/react-m";
 import { Button } from "@ui-sdk/react/button";
 import { Countdown } from "@/components/Countdown";
 import { ChipPicker } from "@/components/game/ChipPicker";
 import { PlayingCard } from "@/components/game/PlayingCard";
+import { springBouncy } from "@/lib/motion-tokens";
 import type { StageBaseProps } from "@/components/game/shared";
 
 const OUTCOME_LABEL = {
@@ -81,12 +83,16 @@ export function BlackjackStage({
             <div className="hand">
               {state.dealer.map((card, index) =>
                 state.holeHidden && index === 1 ? (
-                  <PlayingCard key="hidden" hidden />
+                  <PlayingCard key="hidden" hidden index={index} />
                 ) : (
-                  <PlayingCard key={`${card.rank}${card.suit}-${index}`} card={card} />
+                  <PlayingCard
+                    key={`${card.rank}${card.suit}-${index}`}
+                    card={card}
+                    index={index}
+                  />
                 ),
               )}
-              {state.holeHidden ? <PlayingCard hidden /> : null}
+              {state.holeHidden ? <PlayingCard hidden index={1} /> : null}
             </div>
           ) : (
             <div className="hand">
@@ -183,6 +189,7 @@ export function BlackjackStage({
                           key={`${card.rank}${card.suit}-${index}`}
                           card={card}
                           small
+                          index={index}
                         />
                       ))}
                     </div>
@@ -192,14 +199,19 @@ export function BlackjackStage({
                     {betting ? (
                       <span className="seat-hint">Bet is down</span>
                     ) : seat.outcome ? (
-                      <span className={`outcome ${seat.outcome}`}>
+                      <m.span
+                        className={`outcome ${seat.outcome}`}
+                        initial={{ opacity: 0, scale: 0.7, rotate: -4 }}
+                        animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                        transition={springBouncy}
+                      >
                         {OUTCOME_LABEL[seat.outcome]}
                         {seat.outcome === "win" || seat.outcome === "blackjack"
                           ? ` +${seat.payout ?? 0}`
                           : seat.outcome === "push"
                             ? ` · ${seat.payout ?? 0} back`
                             : ""}
-                      </span>
+                      </m.span>
                     ) : active ? (
                       <span className="seat-hint">Playing now…</span>
                     ) : seat.status === "bust" ? (

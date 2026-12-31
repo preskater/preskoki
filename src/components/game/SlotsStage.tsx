@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import * as m from "motion/react-m";
 import type { SlotsView } from "@/lib/games";
 import { SLOT_INFO, SLOT_SYMBOLS } from "@/lib/games/slots";
 import { Button } from "@ui-sdk/react/button";
+import { springBouncy, springPop } from "@/lib/motion-tokens";
 import { ChipPicker } from "@/components/game/ChipPicker";
 import type { StageBaseProps } from "@/components/game/shared";
 
@@ -43,19 +45,49 @@ export function SlotsStage({
             <span>Lucky Reels 3000</span>
             <span>{spin ? `Last bet ${spin.bet}` : "Ready when you are"}</span>
           </div>
-          <div className="reels" key={spin?.at ?? "idle"}>
+          <div className="reels" key={`reels-${spin?.at ?? "idle"}`}>
             {reels.map((symbol, index) => (
-              <div
+              <m.div
                 key={`${symbol}-${index}`}
-                className={`reel${busy ? " spinning" : ""}${
-                  win && !busy ? " win" : ""
-                }`}
+                className={`reel${win && !busy ? " win" : ""}`}
+                initial={
+                  busy
+                    ? false
+                    : { opacity: 0, y: 12, scale: 0.94, rotate: index % 2 === 0 ? -2 : 2 }
+                }
+                animate={
+                  busy
+                    ? {
+                        opacity: 1,
+                        y: [0, -6, 0],
+                        scaleY: [1, 1.05, 1],
+                        rotate: 0,
+                      }
+                    : { opacity: 1, y: 0, scale: 1, scaleY: 1, rotate: 0 }
+                }
+                transition={
+                  busy
+                    ? {
+                        duration: 0.3,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                        delay: index * 0.04,
+                      }
+                    : { ...springBouncy, delay: index * 0.07 }
+                }
               >
                 {spin ? SLOT_INFO[symbol].emoji : ["🍒", "🔔", "7️⃣"][index]}
-              </div>
+              </m.div>
             ))}
           </div>
-          <div className={`slot-message${win && !busy ? " win" : ""}`} aria-live="polite">
+          <m.div
+            key={busy ? "message-spinning" : `message-${spin?.at ?? "idle"}`}
+            className={`slot-message${win && !busy ? " win" : ""}`}
+            aria-live="polite"
+            initial={{ opacity: 0, y: 8, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={springPop}
+          >
             {busy
               ? "Reels are doing their thing…"
               : spin
@@ -63,7 +95,7 @@ export function SlotsStage({
                   ? `${spin.multiplier}× multiplier — +${spin.payout} Preskoins!`
                   : "No match this spin — the reels are feeling shy."
                 : "Pick a chip size and give it a spin."}
-          </div>
+          </m.div>
         </div>
 
         <div>

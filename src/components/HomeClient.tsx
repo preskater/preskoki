@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import * as m from "motion/react-m";
 import { Button } from "@ui-sdk/react/button";
 import {
   Dialog,
@@ -15,6 +16,13 @@ import {
 } from "@ui-sdk/react/dialog";
 import { GAME_LIST, type GameId } from "@/lib/games/types";
 import { ensureGuest, postJson } from "@/lib/client";
+import {
+  fadeUp,
+  scaleIn,
+  springBouncy,
+  springGentle,
+  staggerChildren,
+} from "@/lib/motion-tokens";
 
 interface MeResponse {
   me: { id: number; name: string; chips: number } | null;
@@ -183,31 +191,51 @@ export function HomeClient() {
 
       <main>
         <section className="hero">
-          <div className="hero-copy">
-            <span className="eyebrow">
-              <span aria-hidden="true">🎉</span> Play-money party casino
-            </span>
-            <h1 className="hero-title">
+          <m.div
+            className="hero-copy"
+            variants={staggerChildren}
+            initial="hidden"
+            animate="show"
+          >
+            <m.div variants={fadeUp}>
+              <span className="eyebrow">
+                <span aria-hidden="true">🎉</span> Play-money party casino
+              </span>
+            </m.div>
+            <m.h1 className="hero-title" variants={fadeUp}>
               Bring the party.
               <br />
               Bet the <span className="marker">Preskoins</span>
               <br />
               not the <span className="marker marker-pink">rent</span>.
-            </h1>
-            <p className="hero-lead">
+            </m.h1>
+            <m.p className="hero-lead" variants={fadeUp}>
               Quick, silly casino-style rounds for you and your friends. Share a
               link, pick a game, and let the tiny wheel ruin someone&apos;s
               evening — safely, with pretend chips.
-            </p>
-            <div className="hero-badges">
+            </m.p>
+            <m.div className="hero-badges" variants={fadeUp}>
               <span className="pill pill-sun">No signup to join</span>
               <span className="pill">Phone-first</span>
               <span className="pill pill-mint">Zero cash value</span>
-            </div>
-          </div>
+            </m.div>
+          </m.div>
 
-          <div className="hero-art" aria-hidden="true">
-            <span className="art-bubble art-bubble-a">ROOM: PARTY 🎈</span>
+          <m.div
+            className="hero-art"
+            aria-hidden="true"
+            variants={scaleIn}
+            initial="hidden"
+            animate="show"
+          >
+            <m.span
+              className="art-bubble art-bubble-a"
+              initial={{ opacity: 0, scale: 0.5, rotate: -12 }}
+              animate={{ opacity: 1, scale: 1, rotate: 6 }}
+              transition={{ ...springBouncy, delay: 0.35 }}
+            >
+              ROOM: PARTY 🎈
+            </m.span>
             <div className="art-table">
               <div className="art-table-head">
                 <span>Presko table</span>
@@ -235,11 +263,24 @@ export function HomeClient() {
                 <span>0 real money</span>
               </div>
             </div>
-            <span className="art-bubble art-bubble-b">+420 Preskoins</span>
-          </div>
+            <m.span
+              className="art-bubble art-bubble-b"
+              initial={{ opacity: 0, scale: 0.5, rotate: 12 }}
+              animate={{ opacity: 1, scale: 1, rotate: -5 }}
+              transition={{ ...springBouncy, delay: 0.48 }}
+            >
+              +420 Preskoins
+            </m.span>
+          </m.div>
         </section>
 
-        <section className="panel entry-panel" aria-labelledby="entry-title">
+        <m.section
+          className="panel entry-panel"
+          aria-labelledby="entry-title"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ ...springGentle, delay: 0.18 }}
+        >
           <div className="entry-head">
             <div>
               <h2 id="entry-title">Start the chaos</h2>
@@ -314,7 +355,7 @@ export function HomeClient() {
               {error}
             </p>
           ) : null}
-        </section>
+        </m.section>
 
         <section className="solo-section" aria-labelledby="solo-title">
           <div className="section-heading">
@@ -329,11 +370,16 @@ export function HomeClient() {
           </div>
 
           <div className="game-grid-home">
-            {GAME_LIST.map((game) => (
-              <article
+            {GAME_LIST.map((game, index) => (
+              <m.article
                 className="game-card-home"
                 data-accent={game.accent}
                 key={game.id}
+                initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                whileHover={{ y: -4, rotate: -0.8 }}
+                whileTap={{ scale: 0.985 }}
+                transition={{ ...springBouncy, delay: 0.3 + index * 0.06 }}
               >
                 <span className="game-emoji" aria-hidden="true">
                   {game.emoji}
@@ -360,7 +406,7 @@ export function HomeClient() {
                       : "Play solo"
                     : "Bring friends 👯"}
                 </Button>
-              </article>
+              </m.article>
             ))}
           </div>
         </section>

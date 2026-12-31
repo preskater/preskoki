@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import * as m from "motion/react-m";
 import { Button } from "@ui-sdk/react/button";
 import { postJson } from "@/lib/client";
 import { TOP_UP_AMOUNT, TOP_UP_THRESHOLD } from "@/lib/games/types";
+import { springGentle } from "@/lib/motion-tokens";
 
 interface LedgerRow {
   id: number;
@@ -94,8 +96,17 @@ export function WalletPanel({
         {ledger.length === 0 ? (
           <p className="poll-note">Your Preskoin history will show up here.</p>
         ) : (
-          ledger.map((entry) => (
-            <div className="ledger-row" key={entry.id}>
+          ledger.map((entry, index) => (
+            <m.div
+              className="ledger-row"
+              key={entry.id}
+              initial={{ opacity: 0, x: -8 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                ...springGentle,
+                delay: Math.min(index * 0.035, 0.2),
+              }}
+            >
               <span className="ledger-note">
                 {entry.note ?? entry.kind}
                 <small>
@@ -113,7 +124,7 @@ export function WalletPanel({
                 {entry.amount >= 0 ? "+" : ""}
                 {entry.amount.toLocaleString("en-US")}
               </span>
-            </div>
+            </m.div>
           ))
         )}
       </div>

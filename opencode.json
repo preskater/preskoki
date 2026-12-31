@@ -4,6 +4,11 @@
     "vercel": {
       "type": "remote",
       "url": "https://mcp.vercel.com"
+    },
+    "motion": {
+      "type": "remote",
+      "url": "https://mcp.motion.dev",
+      "enabled": true
     }
   }
 }

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import * as m from "motion/react-m";
 import type { MajorityView } from "@/lib/games";
 import { Button } from "@ui-sdk/react/button";
+import { springBouncy, springPop } from "@/lib/motion-tokens";
 import { Countdown } from "@/components/Countdown";
 import { ChipPicker } from "@/components/game/ChipPicker";
 import type { StageBaseProps } from "@/components/game/shared";
@@ -65,7 +67,7 @@ export function MajorityStage({
                   ? result.winner === side
                   : (selectedSide ?? state.mySide) === side;
                 return (
-                  <button
+                  <m.button
                     key={side}
                     type="button"
                     className={`side-card${result ? " result" : ""}`}
@@ -73,10 +75,20 @@ export function MajorityStage({
                     disabled={!betting || Boolean(myEntry) || busy}
                     onClick={() => setSelectedSide(side)}
                     aria-pressed={selected}
+                    animate={{ scale: selected ? 1.025 : 1, rotate: selected ? -1 : 0 }}
+                    whileHover={
+                      betting && !myEntry && !busy
+                        ? { y: -3, rotate: -0.8 }
+                        : undefined
+                    }
+                    whileTap={
+                      betting && !myEntry && !busy ? { scale: 0.975 } : undefined
+                    }
+                    transition={springPop}
                   >
                     <span className="side-label">Option {side}</span>
                     <strong>{selectedOption(side)}</strong>
-                  </button>
+                  </m.button>
                 );
               })}
             </div>
@@ -189,9 +201,14 @@ export function MajorityStage({
                         </span>
                       </div>
                       <div className="tally-bar">
-                        <div
+                        <m.div
                           className={`tally-fill side-${side}`}
-                          style={{ width: `${percent}%` }}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: percent / 100 }}
+                          transition={{
+                            ...springBouncy,
+                            delay: side === "A" ? 0.08 : 0.2,
+                          }}
                         />
                       </div>
                     </div>
@@ -199,11 +216,16 @@ export function MajorityStage({
                 })}
               </div>
 
-              <div className={`winner-banner${result.tie ? " tie" : ""}`}>
+              <m.div
+                className={`winner-banner${result.tie ? " tie" : ""}`}
+                initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ ...springPop, delay: 0.18 }}
+              >
                 {result.tie
                   ? "It's a tie! Every stake goes straight back."
                   : `“${selectedOption(result.winner ?? "A")}” wins with ${result.counts[result.winner ?? "A"]} of ${total} votes.`}
-              </div>
+              </m.div>
 
               <div className="vote-list">
                 {state.entries.map((entry) => {

@@ -1,12 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import * as m from "motion/react-m";
 import type { RouletteView } from "@/lib/games";
 import {
   ROULETTE_OPTIONS,
   rouletteOptionLabel,
 } from "@/lib/games/roulette";
 import { Button } from "@ui-sdk/react/button";
+import {
+  EASE_OUT,
+  springBouncy,
+  springGentle,
+  springPop,
+} from "@/lib/motion-tokens";
 import { Countdown } from "@/components/Countdown";
 import { ChipPicker } from "@/components/game/ChipPicker";
 import type { StageBaseProps } from "@/components/game/shared";
@@ -50,16 +57,41 @@ export function RouletteStage({
 
       <div className="roulette-layout">
         <div className="wheel-wrap">
-          <div
+          <m.div
             key={result?.spinAt ?? "idle"}
             className="wheel"
             data-color={result?.color ?? "idle"}
-            data-spinning={result ? "true" : "false"}
+            initial={
+              result
+                ? { rotate: -540, scale: 0.9, opacity: 0.65 }
+                : { rotate: 0, scale: 0.94, opacity: 0 }
+            }
+            animate={{ rotate: 0, scale: 1, opacity: 1 }}
+            transition={
+              result
+                ? {
+                    rotate: { duration: 1.05, ease: EASE_OUT },
+                    scale: springBouncy,
+                    opacity: { duration: 0.2 },
+                  }
+                : springGentle
+            }
           >
             <div className="wheel-inner">
-              <span className="wheel-number">{result ? result.number : "?"}</span>
+              <m.span
+                key={result?.spinAt ?? "idle-number"}
+                className="wheel-number"
+                initial={{ opacity: 0, scale: 0.3 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{
+                  ...springBouncy,
+                  delay: result ? 0.9 : 0,
+                }}
+              >
+                {result ? result.number : "?"}
+              </m.span>
             </div>
-          </div>
+          </m.div>
           <p className="wheel-caption">
             {result
               ? `${result.color.toUpperCase()} ${result.number} · ${result.winning
@@ -82,7 +114,7 @@ export function RouletteStage({
                   />
                   <div className="option-grid" style={{ marginTop: 12 }}>
                     {ROULETTE_OPTIONS.map((option) => (
-                      <button
+                      <m.button
                         key={option.id}
                         type="button"
                         className="option-btn"
@@ -90,6 +122,13 @@ export function RouletteStage({
                         onClick={() =>
                           act({ type: "bet", option: option.id, amount: chip })
                         }
+                        whileHover={
+                          canBet && canAfford ? { y: -3, rotate: -0.6 } : undefined
+                        }
+                        whileTap={
+                          canBet && canAfford ? { scale: 0.97 } : undefined
+                        }
+                        transition={springPop}
                       >
                         <span className="option-emoji" aria-hidden="true">
                           {option.emoji}
@@ -98,7 +137,7 @@ export function RouletteStage({
                           <strong>{option.label}</strong>
                           <small>pays {option.pays}</small>
                         </span>
-                      </button>
+                      </m.button>
                     ))}
                   </div>
                   <p className="form-hint" style={{ marginTop: 10 }}>
@@ -136,13 +175,19 @@ export function RouletteStage({
 
           {state.bets.length > 0 ? (
             <div className="bet-list">
-              {state.bets.map((bet) => {
+              {state.bets.map((bet, index) => {
                 const payout = state.payouts[String(bet.playerId)];
                 const isResult = state.phase === "result";
                 return (
-                  <div
+                  <m.div
                     key={bet.playerId}
                     className={`bet-row${bet.playerId === me.id ? " mine" : ""}`}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      ...springGentle,
+                      delay: Math.min(index * 0.05, 0.15),
+                    }}
                   >
                     <span className="bet-name">
                       {bet.playerId === me.id ? "You" : bet.name}
@@ -159,18 +204,22 @@ export function RouletteStage({
                     ) : (
                       <span className="bet-amount">{bet.amount}</span>
                     )}
-                  </div>
+                  </m.div>
                 );
               })}
             </div>
           ) : null}
 
           {result ? (
-            <div
+            <m.div
+              key={result.spinAt}
               className={`round-banner ${
                 myBet ? (myPayout && myPayout > 0 ? "win" : "lose") : "neutral"
               }`}
               style={{ marginTop: 14 }}
+              initial={{ opacity: 0, y: 12, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={springPop}
             >
               <p>
                 {myBet
@@ -184,7 +233,7 @@ export function RouletteStage({
                   {myPayout > 0 ? `+${myPayout}` : "0"} Preskoins
                 </span>
               ) : null}
-            </div>
+            </m.div>
           ) : null}
 
           {state.phase === "cancelled" ? (

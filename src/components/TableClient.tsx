@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { Button } from "@ui-sdk/react/button";
 import {
   Dialog,
@@ -21,6 +23,7 @@ import {
 } from "@/lib/games/types";
 import type { RoomResponse, RoundActionInput } from "@/lib/rooms";
 import { ApiError, ensureGuest, newActionId, postJson } from "@/lib/client";
+import { springGentle, springPop } from "@/lib/motion-tokens";
 import { BlackjackStage } from "@/components/game/BlackjackStage";
 import { GamePicker } from "@/components/game/GamePicker";
 import { MajorityStage } from "@/components/game/MajorityStage";
@@ -365,23 +368,41 @@ export function TableClient({ code }: { code: string }) {
         </div>
       </header>
 
-      {me.chips < TOP_UP_THRESHOLD ? (
-        <div className="topup-banner">
-          <p>
-            Running low? You have {me.chips} Preskoins. Grab {TOP_UP_AMOUNT} free
-            ones — no strings, no purchases.
-          </p>
-          <Button
-            className="btn btn-primary btn-sm"
-            onClick={topUp}
-            disabled={topUpBusy}
+      <AnimatePresence initial={false}>
+        {me.chips < TOP_UP_THRESHOLD ? (
+          <m.div
+            key="topup"
+            className="topup-banner"
+            initial={{ opacity: 0, y: -12, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.98 }}
+            transition={springPop}
           >
-            {topUpBusy ? "Topping up…" : `Free +${TOP_UP_AMOUNT} 🪙`}
-          </Button>
-        </div>
-      ) : null}
+            <p>
+              Running low? You have {me.chips} Preskoins. Grab {TOP_UP_AMOUNT} free
+              ones — no strings, no purchases.
+            </p>
+            <Button
+              className="btn btn-primary btn-sm"
+              onClick={topUp}
+              disabled={topUpBusy}
+            >
+              {topUpBusy ? "Topping up…" : `Free +${TOP_UP_AMOUNT} 🪙`}
+            </Button>
+          </m.div>
+        ) : null}
+      </AnimatePresence>
 
-      <main className="table-layout">
+      <main>
+        <AnimatePresence mode="wait" initial={false}>
+          <m.div
+            key={round ? `round-${round.id}` : "lobby"}
+            className="table-layout"
+            initial={{ opacity: 0, y: 14, scale: 0.995 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.995 }}
+            transition={springGentle}
+          >
         {!round ? (
           <PartyLobby
             data={data}
@@ -474,13 +495,25 @@ export function TableClient({ code }: { code: string }) {
             ) : null}
           </>
         )}
+          </m.div>
+        </AnimatePresence>
       </main>
 
-      {error ? (
-        <div className="toast" role="alert">
-          {error}
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {error ? (
+          <m.div
+            key="toast"
+            className="toast"
+            role="alert"
+            initial={{ opacity: 0, y: 18, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={springPop}
+          >
+            {error}
+          </m.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

@@ -23,6 +23,16 @@ Before using ui-sdk, follow the `ui-sdk` skill if it is installed, and read
 entry (for example `@ui-sdk/react/button` and `@ui-sdk/react/dialog`) and keep
 PreskOki's own styles in `src/app/globals.css`.
 
+## Motion
+
+Motion AI Kit is installed for this project: the `/motion` skills live in
+`.opencode/skills` and the hosted docs MCP is configured in `opencode.json`.
+For animation work, follow the `motion` skill, use `motion/react`, and use the
+lightweight `m` components under the `LazyMotion` + `MotionConfig` provider in
+`src/components/motion/MotionProvider.tsx` (with the shared springs in
+`src/lib/motion-tokens.ts`). Do not import `motion` components directly while
+`LazyMotion strict` is active. Keep animations on transform and opacity.
+
 ## PreskOki notes
 
 - The app data contract is `src/prisma/contract.prisma` (Prisma ORM 8). After

@@ -35,6 +35,7 @@ This is the first playable version.
 | --- | --- |
 | Framework | Next.js 16.5 App Router, React 19, TypeScript, Cache Components enabled |
 | UI primitives | `@ui-sdk/react` + `@ui-sdk/core` with a custom PreskOki theme |
+| Motion | `motion` (Motion for React) via `LazyMotion` + `m`, with Motion AI Kit (`/motion` skill and docs MCP) |
 | Auth | Better Auth 1.7 with anonymous (guest) sessions |
 | Data | Prisma ORM 8 contract-first (`src/prisma/contract.prisma`) + PostgreSQL |
 | Local services | Docker Compose (PostgreSQL 17 on port 5433) |

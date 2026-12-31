@@ -1,18 +1,39 @@
+import * as m from "motion/react-m";
 import type { Card } from "@/lib/games/blackjack";
+import { springBouncy } from "@/lib/motion-tokens";
 
 export function PlayingCard({
   card,
   hidden = false,
   small = false,
+  index = 0,
 }: {
   card?: Card | null;
   hidden?: boolean;
   small?: boolean;
+  index?: number;
 }) {
   const className = `card${small ? " small" : ""}${hidden ? " back" : ""}`;
+  const fan = index % 2 === 0 ? -2.5 : 2.5;
+  const restY = index % 2 === 0 ? 0 : 4;
+
+  const motionProps = {
+    initial: { opacity: 0, y: -22, rotate: fan - 4, scale: 0.92 },
+    animate: { opacity: 1, y: restY, rotate: fan, scale: 1 },
+    whileHover: { y: -8, rotate: 0, scale: 1.05, zIndex: 6 },
+    transition: springBouncy,
+    style: { zIndex: index },
+  };
 
   if (hidden) {
-    return <div className={className} role="img" aria-label="Face-down card" />;
+    return (
+      <m.div
+        className={className}
+        role="img"
+        aria-label="Face-down card"
+        {...motionProps}
+      />
+    );
   }
 
   if (!card) return null;
@@ -20,10 +41,11 @@ export function PlayingCard({
   const red = card.suit === "♥" || card.suit === "♦";
 
   return (
-    <div
+    <m.div
       className={`${className}${red ? " red" : ""}`}
       role="img"
       aria-label={`${card.rank} of ${card.suit}`}
+      {...motionProps}
     >
       <span className="card-corner">
         {card.rank}
@@ -36,6 +58,6 @@ export function PlayingCard({
         {card.rank}
         {card.suit}
       </span>
-    </div>
+    </m.div>
   );
 }
