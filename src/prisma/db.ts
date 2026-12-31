@@ -8,5 +8,7 @@ export const contract = contractFromJson<Contract>(contractJson);
 
 export const db = postgres({
   contract,
-  url: process.env['DATABASE_URL']!,
+  // Vercel's Prisma Postgres integration exposes both a direct URL (used by
+  // the CLI for migrations) and a pooled URL for serverless runtimes.
+  url: process.env['DATABASE_URL_POOLED'] ?? process.env['DATABASE_URL']!,
 });

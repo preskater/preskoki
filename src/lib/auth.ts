@@ -9,7 +9,7 @@ const globalForAuth = globalThis as unknown as {
 const pool =
   globalForAuth.preskokiAuthPool ??
   new Pool({
-    connectionString: process.env.DATABASE_URL,
+    connectionString: process.env.DATABASE_URL_POOLED ?? process.env.DATABASE_URL,
     max: 5,
   });
 
