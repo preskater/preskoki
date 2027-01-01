@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { MessagesProvider } from "@/components/i18n/MessagesProvider";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { VercelInsights } from "@/components/VercelInsights";
 import { getDictionary } from "@/i18n/dictionaries";
 import { isLocale, locales } from "@/i18n/config";
 import "../globals.css";
@@ -54,6 +55,7 @@ export default async function RootLayout({
         <MessagesProvider locale={lang} messages={messages}>
           <MotionProvider>{children}</MotionProvider>
         </MessagesProvider>
+        <VercelInsights />
       </body>
     </html>
   );

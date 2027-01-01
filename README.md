@@ -37,6 +37,7 @@ This is the first playable version.
 | UI primitives | `@ui-sdk/react` + `@ui-sdk/core` with a custom PreskOki theme |
 | Motion | `motion` (Motion for React) via `LazyMotion` + `m`, with Motion AI Kit (`/motion` skill and docs MCP) |
 | Languages | English and French via App Router `[lang]` routes, a locale proxy and server-loaded dictionaries |
+| Analytics | Vercel Web Analytics and Speed Insights, with room codes redacted before events are sent |
 | Auth | Better Auth 1.7 with anonymous (guest) sessions |
 | Data | Prisma ORM 8 contract-first (`src/prisma/contract.prisma`) + PostgreSQL |
 | Local services | Docker Compose (PostgreSQL 17 on port 5433) |

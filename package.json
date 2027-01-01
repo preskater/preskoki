@@ -29,6 +29,8 @@
     "@prisma/orm-toolchain": "^8.0.1",
     "@ui-sdk/core": "0.1.0-beta.26",
     "@ui-sdk/react": "0.1.0-beta.26",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "better-auth": "1.7.32",
     "dotenv": "^18.0.10",
     "motion": "^15.1.0",
