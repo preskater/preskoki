@@ -17,8 +17,8 @@ import {
 import { GAME_LIST, type GameId } from "@/lib/games/types";
 import { ApiError, ensureGuest, postJson } from "@/lib/client";
 import {
-  fadeUp,
-  scaleIn,
+  riseUp,
+  scaleUp,
   springBouncy,
   springGentle,
   staggerChildren,
@@ -189,12 +189,12 @@ export function HomeClient() {
             initial="hidden"
             animate="show"
           >
-            <m.div variants={fadeUp}>
+            <m.div variants={riseUp}>
               <span className="eyebrow">
                 <span aria-hidden="true">🎉</span> {copy.hero.eyebrow}
               </span>
             </m.div>
-            <m.h1 className="hero-title" variants={fadeUp}>
+            <m.h1 className="hero-title" variants={riseUp}>
               {copy.hero.line1}
               <br />
               {copy.hero.line2a} <span className="marker">{copy.hero.marker1}</span>
@@ -202,10 +202,10 @@ export function HomeClient() {
               {copy.hero.line3a} <span className="marker marker-pink">{copy.hero.marker2}</span>
               {copy.hero.line3b}
             </m.h1>
-            <m.p className="hero-lead" variants={fadeUp}>
+            <m.p className="hero-lead" variants={riseUp}>
               {copy.hero.lead}
             </m.p>
-            <m.div className="hero-badges" variants={fadeUp}>
+            <m.div className="hero-badges" variants={riseUp}>
               {copy.hero.badges.map((badge, index) => (
                 <span
                   className={`pill${index === 0 ? " pill-sun" : index === 2 ? " pill-mint" : ""}`}
@@ -220,13 +220,13 @@ export function HomeClient() {
           <m.div
             className="hero-art"
             aria-hidden="true"
-            variants={scaleIn}
+            variants={scaleUp}
             initial="hidden"
             animate="show"
           >
             <m.span
               className="art-bubble art-bubble-a"
-              initial={{ opacity: 0, scale: 0.5, rotate: -12 }}
+              initial={{ scale: 0.5, rotate: -12 }}
               animate={{ opacity: 1, scale: 1, rotate: 6 }}
               transition={{ ...springBouncy, delay: 0.35 }}
             >
@@ -261,7 +261,7 @@ export function HomeClient() {
             </div>
             <m.span
               className="art-bubble art-bubble-b"
-              initial={{ opacity: 0, scale: 0.5, rotate: 12 }}
+              initial={{ scale: 0.5, rotate: 12 }}
               animate={{ opacity: 1, scale: 1, rotate: -5 }}
               transition={{ ...springBouncy, delay: 0.48 }}
             >
@@ -273,8 +273,8 @@ export function HomeClient() {
         <m.section
           className="panel entry-panel"
           aria-labelledby="entry-title"
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
           transition={{ ...springGentle, delay: 0.18 }}
         >
           <div className="entry-head">
@@ -363,8 +363,8 @@ export function HomeClient() {
                 className="game-card-home"
                 data-accent={game.accent}
                 key={game.id}
-                initial={{ opacity: 0, y: 18, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
+                initial={{ y: 18, scale: 0.97 }}
+                animate={{ y: 0, scale: 1 }}
                 whileHover={{ y: -4, rotate: -0.8 }}
                 whileTap={{ scale: 0.985 }}
                 transition={{ ...springBouncy, delay: 0.3 + index * 0.06 }}

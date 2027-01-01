@@ -31,7 +31,11 @@ For animation work, follow the `motion` skill, use `motion/react`, and use the
 lightweight `m` components under the `LazyMotion` + `MotionConfig` provider in
 `src/components/motion/MotionProvider.tsx` (with the shared springs in
 `src/lib/motion-tokens.ts`). Do not import `motion` components directly while
-`LazyMotion strict` is active. Keep animations on transform and opacity.
+`LazyMotion strict` is active. Keep animations on transform and opacity, but
+never start server-rendered primary content at `opacity: 0` — that delays
+FCP/LCP until hydration. Use transform-only variants for primary content and
+reserve opacity animations for transient UI mounted after interaction. The
+`domAnimation` feature pack loads lazily through `features.ts`.
 
 ## Internationalization
 

@@ -410,8 +410,8 @@ export function TableClient({ code }: { code: string }) {
           <m.div
             key={round ? `round-${round.id}` : "lobby"}
             className="table-layout"
-            initial={{ opacity: 0, y: 14, scale: 0.995 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={{ y: 14, scale: 0.995 }}
+            animate={{ y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.995 }}
             transition={springGentle}
           >
